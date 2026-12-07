@@ -1,1 +1,2 @@
-Set-Content -Path requirements.txt -Value "fastapi`nuvicorn" -Encoding ascii
+fastapi
+uvicorn
