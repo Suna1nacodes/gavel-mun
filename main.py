@@ -1,12 +1,8 @@
-from poi import get_random_poi
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from data import COUNTRIES
 from speech_builder import build_speech
-
-@app.get("/poi")
-def get_poi(topic: str):
-    return {"topic": topic, "question": get_random_poi(topic)}
+from poi import get_random_poi
 
 app = FastAPI(title="GAVEL")
 
@@ -17,6 +13,10 @@ def home():
 @app.get("/speech")
 def get_speech(country: str, topic: str, tone: str = "Diplomatic"):
     return build_speech(country, topic, tone)
+
+@app.get("/poi")
+def get_poi(topic: str):
+    return {"topic": topic, "question": get_random_poi(topic)}
 
 @app.get("/app")
 def serve_app():

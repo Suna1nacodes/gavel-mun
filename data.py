@@ -56,30 +56,19 @@ COUNTRIES = {
                     "USA rejoined Paris Agreement in 2021"
                 ],
                 "solutions": ["Clean energy innovation", "Global climate partnerships"],
-                "source": "White House, 【entity-UN¦canonical_name=UN】"
+                "source": "【entity-White House¦canonical_name=White House】, 【entity-UN¦canonical_name=UN】"
             },
             "Human Rights": {
                 "position": "USA defends freedom and democracy worldwide.",
                 "facts": [
-                    "USA funds 22% of UN budget",
-                    "USA is home to UN Headquarters in New York"
+                    "USA funds 22% of 【entity-UN¦canonical_name=UN】 budget",
+                    "USA is home to 【entity-UN¦canonical_name=UN】 Headquarters in New York"
                 ],
                 "solutions": ["Sanctions on violators", "Support for activists"],
                 "source": "US State Dept"
             }
         }
-    }
-}
-    "USA": {
-        ...
-    }
-    "USA": {
-        ...    "USA": {
-        ...
-    }
-}
-    
-    ,
+    },
     "China": {
         "allies": ["Pakistan", "Russia"],
         "topics": {
@@ -148,3 +137,4 @@ COUNTRIES = {
             }
         }
     }
+}
