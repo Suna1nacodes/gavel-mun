@@ -1,188 +1,384 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>GAVEL - MUN Speech Builder</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAVEL - Speak Like a Best Delegate</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,'Segoe UI',Arial,sans-serif;background:#050E1F;color:white;min-height:100vh}
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;max-width:1150px;margin:auto}
-.logo-row{display:flex;align-items:center;gap:12px}
-.logo-row img{width:48px;height:48px;border-radius:12px}
-.logo-row b{font-size:26px;letter-spacing:1px}
-.logo-row span{color:#C9A227}
-.logo-row small{display:block;font-size:10px;color:#94A3B8;letter-spacing:3px}
-.badge{background:#C9A227;color:#050E1F;padding:7px 14px;border-radius:999px;font-weight:800;font-size:12px}
-.hero{text-align:center;padding:32px 18px 12px;max-width:820px;margin:auto}
-.hero h1{font-size:48px;line-height:1.1;font-weight:900}
-.hero h1 em{color:#C9A227;font-style:normal}
-.hero p{color:#94A3B8;font-size:17px;margin-top:14px;line-height:1.6}
-.container{max-width:1150px;margin:auto;padding:18px;display:grid;grid-template-columns:1fr 1.25fr;gap:18px}
-@media(max-width:850px){.container{grid-template-columns:1fr}.hero h1{font-size:34px}}
-.card{background:#0F2340;border:1px solid #1E3A5F;border-radius:20px;padding:22px}
-.card h2{font-size:19px;margin-bottom:14px;color:white}
-label{font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:1px;font-weight:700}
-select,input{width:100%;padding:14px;margin:7px 0 14px;border-radius:12px;background:#0A1628;color:white;font-size:16px;border:1px solid #1E3A5F}
-.btn-gold{width:100%;padding:15px;background:#C9A227;color:#050E1F;border:none;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer}
-.btn-white{padding:10px 18px;background:white;color:#0A1628;border:none;border-radius:999px;font-weight:700;cursor:pointer;margin:4px}
-.stat{display:inline-block;background:rgba(201,162,39,.15);border:1px solid #C9A227;color:#C9A227;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;margin:4px 4px 0 0}
-.speech-box{background:white;color:#0A1628;padding:20px;border-radius:14px;line-height:1.75;font-size:17px;margin-top:14px}
-.roman-box{background:#0A1628;color:white;padding:16px;border-radius:14px;margin-top:12px;line-height:1.7;font-size:15px;border:1px solid #C9A227}
-.fact{background:#E8F5E9;color:#1B5E20;padding:10px 12px;margin:6px 0;border-radius:10px;font-size:14px}
-.timer-box{text-align:center;background:#0A1628;border:1px solid #1E3A5F;border-radius:16px;padding:18px;margin-top:10px}
-#timer{font-size:64px;font-weight:900;color:#C9A227}
-.poi-box{background:#FFF8E1;color:#3E2723;padding:16px;border-radius:12px;margin-top:12px;font-size:15px;line-height:1.6;border-left:4px solid #C9A227}
-.paper-box{background:white;color:#0A1628;padding:20px;border-radius:14px;margin-top:14px;white-space:pre-wrap;font-size:14px;line-height:1.65}
-.mun-item{background:#0A1628;padding:14px;border-radius:12px;margin-top:10px;border:1px solid #1E3A5F}
-.dash-box{background:#0A1628;padding:14px;border-radius:12px;text-align:center}
-.dash-box b{font-size:24px;color:#C9A227}
-.dash-box span{font-size:12px;color:#94A3B8}
-.footer{text-align:center;color:#64748B;padding:26px;font-size:12px;border-top:1px solid #1E3A5F;margin-top:20px}
+body{background:#071A33;color:#E2E8F0;font-family:Inter,system-ui,Arial,sans-serif;line-height:1.6}
+a{color:#4FC3F7;text-decoration:none}
+/* TOP BAR - Like LUMUN */
+.topbar{background:#050F1F;padding:10px 20px;display:flex;justify-content:space-between;font-size:12px;color:#94A3B8}
+.topbar b{color:#C9A227}
+header{background:#0A2540;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #C9A227;position:sticky;top:0;z-index:50}
+.logo{font-size:24px;letter-spacing:4px;font-weight:800}
+.logo span{color:#C9A227}
+.logo small{display:block;font-size:10px;letter-spacing:2px;color:#94A3B8;font-weight:400}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:transparent;color:#CBD5E1;border:1px solid #1E3A5F;padding:9px 16px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:600}
+nav button.active,nav button:hover{background:#C9A227;color:#071A33;border-color:#C9A227}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+.hidden{display:none}
+/* HERO - Like Ticketly */
+.hero{background:linear-gradient(135deg,#0A2540 0%,#123A5F 60%,#071A33 100%);border:1px solid #1E3A5F;border-radius:20px;padding:36px 28px;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;overflow:hidden}
+.hero h1{font-size:38px;line-height:1.1;margin-bottom:12px}
+.hero h1 span{color:#C9A227}
+.hero p{color:#CBD5E1;font-size:15px;margin-bottom:18px}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.hstat{background:#071A33;border:1px solid #1E3A5F;border-radius:12px;padding:12px 16px}
+.hstat b{font-size:20px;color:#C9A227;display:block}
+.hstat span{font-size:11px;color:#94A3B8}
+.hero-card{background:#071A33;border:1px solid #C9A227;border-radius:16px;padding:20px}
+.hero-card h3{color:#C9A227;margin-bottom:8px}
+.hero-card ul{list-style:none;font-size:14px}
+.hero-card li{padding:7px 0;border-bottom:1px solid #1E3A5F}
+.hero-card li:last-child{border:none}
+.btn{background:#C9A227;color:#071A33;border:none;padding:13px 22px;border-radius:12px;font-weight:800;cursor:pointer;font-size:15px;width:100%;margin-top:12px}
+.btn-outline{background:transparent;color:white;border:1px solid #C9A227;padding:13px 22px;border-radius:12px;font-weight:700;cursor:pointer;width:100%;margin-top:10px}
+/* SECTION */
+.section{margin-top:28px}
+.section h2{font-size:22px;margin-bottom:4px}
+.section p.sub{color:#94A3B8;font-size:14px;margin-bottom:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#0F2A4A;border:1px solid #1E3A5F;border-radius:16px;padding:20px}
+.card h3{margin-bottom:6px}
+.card p{color:#94A3B8;font-size:14px}
+.card .price{font-size:22px;color:#C9A227;font-weight:800;margin:10px 0}
+.badge{display:inline-block;background:#C9A227;color:#071A33;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.badge-green{background:#22C55E;color:white}
+.badge-red{background:#EF4444;color:white}
+.badge-grey{background:#334155;color:white}
+label{font-size:13px;color:#CBD5E1;display:block;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #1E3A5F;background:#071A33;color:white;font-size:14px}
+textarea{min-height:90px}
+.btn2{background:#1E3A5F;color:white;border:1px solid #2A4A6A;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:13px;margin:4px 4px 0 0}
+.output{background:#071A33;border:1px solid #1E3A5F;border-radius:12px;padding:16px;white-space:pre-wrap;margin-top:14px;font-size:14px;line-height:1.7;min-height:80px}
+.timer{font-size:48px;text-align:center;font-weight:800;letter-spacing:2px}
+.timer-controls{display:flex;gap:10px;justify-content:center;margin-top:12px}
+/* MUN CARD - Like Ticketly Event Card */
+.mun-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mun-card{background:#0F2A4A;border:1px solid #1E3A5F;border-radius:16px;overflow:hidden;cursor:pointer}
+.mun-card:hover{border-color:#C9A227}
+.mun-top{background:#123A5F;padding:14px;display:flex;justify-content:space-between;align-items:flex-start}
+.mun-top b{font-size:15px}
+.mun-body{padding:16px}
+.mun-body p{font-size:13px;color:#94A3B8;margin:4px 0}
+.mun-body .fee{color:white;font-weight:600;font-size:14px}
+.mun-footer{padding:12px 16px;border-top:1px solid #1E3A5F;display:flex;gap:8px;flex-wrap:wrap}
+.link-gold{color:#FFC107;font-weight:700;font-size:13px}
+/* MODAL - MUN DETAILS */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:#0F2A4A;border:1px solid #C9A227;border-radius:20px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:24px}
+.modal-box h2{margin-bottom:8px}
+.detail-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1E3A5F;font-size:14px}
+.detail-row span:first-child{color:#94A3B8}
+.detail-row span:last-child{text-align:right;font-weight:600}
+/* DASHBOARD */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}
+.stat{background:#071A33;border:1px solid #1E3A5F;border-radius:12px;padding:16px;text-align:center}
+.stat b{font-size:26px;color:#C9A227;display:block}
+.stat span{font-size:12px;color:#94A3B8}
+.progress{height:10px;background:#1E3A5F;border-radius:20px;overflow:hidden;margin-top:8px}
+.progress div{height:100%;background:#C9A227}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.grid3,.grid2,.mun-grid,.stat-grid{grid-template-columns:1fr 1fr}.hero h1{font-size:30px}}
+@media(max-width:500px){.grid3,.grid2,.mun-grid,.stat-grid{grid-template-columns:1fr} header{flex-direction:column;align-items:flex-start;gap:10px}}
 </style>
 </head>
 <body>
-<div class="topbar">
-<div class="logo-row"><img src="logo.png" onerror="this.style.display='none'"><div><b>GAVEL<span>.</span></b><small>MUN SPEECH STUDIO</small></div></div>
-<div class="badge">FREE VERSION</div>
-</div>
+
+<div class="topbar"><span><b>GAVEL</b> &nbsp; Pakistan's MUN Speech Platform</span><span>For Beginners to Best Delegates &nbsp;|&nbsp; Lahore - Islamabad - Karachi</span></div>
+
+<header>
+<div class="logo">GAVEL<span>.</span><small>SPEAK LIKE A BEST DELEGATE</small></div>
+<nav>
+<button class="active" onclick="show('home',this)">Home</button>
+<button onclick="show('service',this)">Our Service</button>
+<button onclick="show('speech',this)">Speech Builder</button>
+<button onclick="show('muns',this)">Upcoming MUNs</button>
+<button onclick="show('account',this)">My Account</button>
+</nav>
+</header>
+
+<div class="wrap">
+
+<!-- ============ HOME ============ -->
+<div id="home">
 <div class="hero">
-<h1>Speeches that sound like <em>you</em>,<br>not like AI.</h1>
-<p>Real facts. Real country position. Real human voice.<br>Built for MUN delegates.</p>
+<div>
+<h1>Speak Confidently.<br><span>Win Best Delegate.</span></h1>
+<p>GAVEL helps Pakistani students write real, human speeches - not AI-sounding essays. Practice POIs, build position papers, and find real MUNs in your city.</p>
+<button class="btn" onclick="show('speech',document.querySelectorAll('nav button')[2])">Start Building My Speech - Free</button>
+<button class="btn-outline" onclick="show('muns',document.querySelectorAll('nav button')[3])">Browse Upcoming MUNs in Pakistan</button>
+<div class="hero-stats">
+<div class="hstat"><b>16+</b><span>Real MUNs Listed</span></div>
+<div class="hstat"><b>15</b><span>Countries Covered</span></div>
+<div class="hstat"><b>4 Cities</b><span>Lahore - Isb - Khi - Bwp</span></div>
+<div class="hstat"><b>100%</b><span>Real Data, No Guessing</span></div>
+</div>
+</div>
+<div class="hero-card">
+<h3>Why Delegates Choose GAVEL</h3>
+<ul>
+<li><b>Real Country Stance</b> - Not generic AI text</li>
+<li><b>POI Practice</b> - Hidden answers, reveal when ready</li>
+<li><b>Roman Urdu Mode</b> - Speak naturally, like you talk</li>
+<li><b>Real MUN Fees</b> - If unknown, we give official link</li>
+<li><b>Timer + Position Paper</b> - Full delegate toolkit</li>
+</ul>
+<button class="btn" onclick="show('service',document.querySelectorAll('nav button')[1])">See Our Service</button>
+</div>
 </div>
 
-<div class="container">
-<div>
-<div class="card">
-<h2>Build Your Speech</h2>
-<label>Your Country</label>
-<select id="country"><option>Pakistan</option><option>India</option><option>USA</option><option>China</option><option>UK</option><option>Saudi Arabia</option><option>Russia</option></select>
-<label>Topic</label>
-<select id="topic"><option>Climate Change</option><option>Human Rights</option></select>
-<label>Tone</label>
-<select id="tone"><option>Diplomatic</option><option>Aggressive</option><option>Emotional</option></select>
-<button class="btn-gold" onclick="makeSpeech()">Build My Speech</button>
-<button class="btn-gold" style="background:white;margin-top:10px;" onclick="makePaper()">Generate Position Paper</button>
-<p style="font-size:12px;color:#94A3B8;margin-top:10px;text-align:center;">No AI phrases. No filler. Just clear, human speech.</p>
+<div class="section">
+<h2>How It Works</h2>
+<p class="sub">From zero to Best Delegate in 3 steps.</p>
+<div class="grid3">
+<div class="card"><span class="badge">STEP 1</span><h3 style="margin-top:10px;">Pick Your Country + Topic</h3><p>Choose Pakistan, USA, China, Palestine, etc. and your committee - UNHRC, UNSC, DISEC, 【entity-WHO¦canonical_name=WHO】.</p></div>
+<div class="card"><span class="badge">STEP 2</span><h3 style="margin-top:10px;">Generate + Practice</h3><p>Get a real speech, practice POIs with hidden answers, and use the 60-second timer.</p></div>
+<div class="card"><span class="badge">STEP 3</span><h3 style="margin-top:10px;">Attend a Real MUN</h3><p>Find MUNs in Lahore, Islamabad, Karachi - grouped by school + campus, with real fee or official link.</p></div>
 </div>
+</div>
+
+<div class="section">
+<h2>Featured MUNs - Coming Soon</h2>
+<p class="sub">Click any MUN to see full details, fee, and official links.</p>
+<div id="featuredMuns" class="mun-grid">Loading...</div>
+</div>
+
+<div class="section">
+<h2>What Beginners Ask Us</h2>
+<div class="grid2">
+<div class="card"><h3>Will my speech sound like AI?</h3><p>No. We use real country stance + short, human sentences + your own stance. You can edit and make it yours.</p></div>
+<div class="card"><h3>I have never done MUN. Can I start?</h3><p>Yes. Start with Speech Builder in Roman Urdu mode, then POI Practice. That is the beginner path.</p></div>
+</div>
+</div>
+</div>
+
+<!-- ============ OUR SERVICE ============ -->
+<div id="service" class="hidden">
+<div class="section">
+<h2>Our Service</h2>
+<p class="sub">Everything a delegate needs - in one place. Free to start.</p>
+<div class="grid3">
+<div class="card"><h3>Speech Builder</h3><p>Opening speeches in 60, 90, 120 seconds. Real stance, real structure, Roman Urdu option.</p><div class="price">Free</div><button class="btn2" onclick="show('speech',document.querySelectorAll('nav button')[2])">Try Speech Builder</button></div>
+<div class="card"><h3>POI Practice</h3><p>Tough questions judges actually ask. Hidden answers - you try first, then reveal.</p><div class="price">Free</div><button class="btn2" onclick="show('speech',document.querySelectorAll('nav button')[2])">Practice POIs</button></div>
+<div class="card"><h3>Position Paper</h3><p>Proper format: Background, Country Position, Solutions, Conclusion. Ready to submit.</p><div class="price">Free</div><button class="btn2" onclick="show('speech',document.querySelectorAll('nav button')[2])">Make Paper</button></div>
+<div class="card"><h3>MUN Finder - Pakistan</h3><p>MUNs grouped by City - School - Campus. Real fee if known, else official Website + Instagram link.</p><div class="price">Free</div><button class="btn2" onclick="show('muns',document.querySelectorAll('nav button')[3])">Browse MUNs</button></div>
+<div class="card"><h3>Speech Timer</h3><p>60-second timer like real committee. Finish 5 seconds early, like Best Delegates do.</p><div class="price">Free</div><button class="btn2" onclick="show('speech',document.querySelectorAll('nav button')[2])">Use Timer</button></div>
+<div class="card"><h3>My Account Dashboard</h3><p>Track speeches, POIs, papers, MUNs attended, and your path to Best Delegate.</p><div class="price">Free</div><button class="btn2" onclick="show('account',document.querySelectorAll('nav button')[4])">View Dashboard</button></div>
+</div>
+</div>
+<div class="section">
+<h2>For Schools & Coaching</h2>
+<p class="sub">Want GAVEL for your school MUN society? We help societies train beginners faster.</p>
+<div class="card"><h3>School Plan - Coming Soon</h3><p>Bulk accounts for your MUN society, custom MUN page for your school, and training workshops. Contact us via Instagram for early access.</p></div>
+</div>
+</div>
+
+<!-- ============ SPEECH BUILDER ============ -->
+<div id="speech" class="hidden">
+<div class="card">
+<h2>Speech Builder</h2>
+<p>Real stance, real structure. No AI-sounding filler.</p>
+<label>Country</label>
+<select id="country"><option>Pakistan</option><option>India</option><option>USA</option><option>China</option><option>UK</option><option>France</option><option>Germany</option><option>Russia</option><option>Turkiye</option><option>Saudi Arabia</option><option>Iran</option><option>Israel</option><option>Palestine</option><option>Ukraine</option><option>Japan</option></select>
+<label>Committee</label><select id="committee"><option>UNHRC</option><option>UNSC</option><option>DISEC</option><option>【entity-WHO¦canonical_name=WHO】</option><option>【entity-UNEP¦canonical_name=UNEP】</option><option>SOCHUM</option></select>
+<label>Topic</label><input id="topic" value="Climate Change">
+<label>Your Stance (optional)</label><input id="stance" placeholder="e.g. Climate justice for developing countries">
+<label>Duration</label><select id="duration"><option value="60">60 seconds - Opening Speech</option><option value="90">90 seconds</option><option value="120">120 seconds</option></select>
+<label>Language</label><select id="language"><option value="english">English</option><option value="roman_urdu">Roman Urdu Mix</option></select>
+<button class="btn" onclick="makeSpeech()">Generate Speech</button>
+<div id="speechOut" class="output">Your speech will appear here.</div>
+<button class="btn2" onclick="copyText('speechOut')">Copy Speech</button>
+<button class="btn2" onclick="speakText('speechOut')">Listen</button>
+<h3 style="margin-top:22px;">Speech Timer</h3>
+<div class="timer" id="timerDisplay">01:00</div>
+<div class="timer-controls"><button class="btn2" onclick="startTimer()">Start</button><button class="btn2" onclick="pauseTimer()">Pause</button><button class="btn2" onclick="resetTimer()">Reset</button></div>
+</div>
+
 <div class="card" style="margin-top:18px;">
-<h2>Speech Timer</h2>
-<div class="timer-box"><div id="timer">60</div><div style="color:#94A3B8;font-size:12px;letter-spacing:2px;">SECONDS LEFT</div><br>
-<button class="btn-white" onclick="startTimer()">Start</button>
-<button class="btn-white" onclick="stopTimer()">Stop</button>
-<button class="btn-white" onclick="resetTimer()">Reset</button></div>
-<h2 style="margin-top:20px;">POI Practice</h2>
-<p style="color:#94A3B8;font-size:14px;">Practice answering tough questions. Try first, then reveal answer.</p>
-<button class="btn-gold" style="background:white;margin-top:12px;" onclick="getPOI()">Get a Tough Question</button>
-<div id="poi"></div>
-</div>
+<h2>POI Practice - Hidden Answers</h2>
+<p>Read the question. Try to answer yourself. Then click Reveal Answer.</p>
+<label>Topic</label><select id="poiTopic"><option>Climate Change</option><option>Cybersecurity</option><option>Refugees</option><option>General</option></select>
+<button class="btn" onclick="loadPOI()">Load POI Questions</button>
+<div id="poiList" style="margin-top:14px;"></div>
 </div>
 
-<div>
-<div class="card" id="result">
-<h2>Your Speech Will Appear Here</h2>
-<p style="color:#94A3B8;line-height:1.7;">Select your country, topic and tone on the left, then click Build My Speech.<br><br>Try Pakistan / Climate Change / Aggressive first. It is the strongest one.</p>
-</div>
-<div class="card" id="paperResult" style="margin-top:18px;display:none;">
+<div class="card" style="margin-top:18px;">
 <h2>Position Paper</h2>
-<div id="paper"></div>
-</div>
+<p>Proper format: Background, Country Position, Solutions, Conclusion.</p>
+<label>Country</label><input id="ppCountry" value="Pakistan">
+<label>Committee</label><input id="ppCommittee" value="UNHRC">
+<label>Topic</label><input id="ppTopic" value="Climate Change">
+<button class="btn" onclick="makePaper()">Generate Position Paper</button>
+<div id="paperOut" class="output">Your position paper will appear here.</div>
+<button class="btn2" onclick="copyText('paperOut')">Copy Paper</button>
 </div>
 </div>
 
-<!-- FEATURE 4 - MY ACCOUNT + UPCOMING MUNS -->
-<div class="container">
-<div class="card">
-<h2>My Account - My MUN Journey</h2>
-<p style="color:#94A3B8;font-size:14px;">Your progress is saved on this device.</p>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px;">
-<div class="dash-box"><b id="dashSpeech">0</b><br><span>SPEECHES BUILT</span></div>
-<div class="dash-box"><b id="dashPoi">0</b><br><span>POIS PRACTICED</span></div>
-<div class="dash-box"><b id="dashMun">0</b><br><span>MUNS ATTENDED</span></div>
-</div>
-<label style="margin-top:16px;display:block;">Your Name</label>
-<input id="userName" placeholder="e.g. Sunaina">
-<label>How Many MUNs Have You Done?</label>
-<input id="munCount" type="number" placeholder="0">
-<button class="btn-gold" onclick="saveProfile()">Save My Profile</button>
-<p id="profileSaved" style="color:#94A3B8;font-size:13px;margin-top:8px;"></p>
-</div>
-
-<div class="card">
+<!-- ============ MUNS ============ -->
+<div id="muns" class="hidden">
+<div class="section">
 <h2>Upcoming MUNs in Pakistan</h2>
-<p style="color:#94A3B8;font-size:14px;">Never miss a MUN again. Plan your next win.</p>
-<div id="munList">Loading MUNs...</div>
+<p class="sub">Grouped by City - School - Campus. Click any MUN for full details. If fee is unknown, we give Website + Instagram link. Never guess.</p>
+<label>Filter by City</label>
+<select id="cityFilter" onchange="renderMuns()"><option value="All">All Cities</option><option>Lahore</option><option>Islamabad</option><option>Karachi</option><option>Bahawalpur + Other Cities</option></select>
+<div id="munList" style="margin-top:14px;">Loading MUNs...</div>
 </div>
 </div>
 
-<div class="footer">GAVEL - MUN Speech Studio | 2026</div>
+<!-- ============ ACCOUNT / DASHBOARD ============ -->
+<div id="account" class="hidden">
+<div class="section">
+<h2>My Account - Dashboard</h2>
+<p class="sub">Your MUN journey, in one place.</p>
+<div class="card">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;"><div><h3>GAVEL Delegate</h3><p>Beginner to Best Delegate Path</p></div><span class="badge">LEVEL 2 - CONFIDENT SPEAKER</span></div>
+<div class="stat-grid" style="margin-top:16px;">
+<div class="stat"><b>12</b><span>Speeches Made</span></div>
+<div class="stat"><b>18</b><span>POIs Answered</span></div>
+<div class="stat"><b>3</b><span>Position Papers</span></div>
+<div class="stat"><b>2</b><span>MUNs Attended</span></div>
+</div>
+<div style="margin-top:18px;"><b>Progress to Best Delegate - 45%</b><div class="progress"><div style="width:45%"></div></div><p style="font-size:13px;color:#94A3B8;margin-top:6px;">Next Goal: Speak for 60 seconds without reading. Answer 3 POIs confidently.</p></div>
+</div>
+
+<div class="grid2" style="margin-top:14px;">
+<div class="card"><h3>My MUNs</h3><p><b>Attended:</b> LUMUN 23 - Lahore, MUNIK XVII - Karachi</p><p><b>Saved:</b> CONSENSUS SUMMIT X, IIMUN 2027</p><button class="btn2" onclick="show('muns',document.querySelectorAll('nav button')[3])">Find Next MUN</button></div>
+<div class="card"><h3>My Recent Speeches</h3><p>1. Pakistan - Climate Change - UNHRC - 60s</p><p>2. Palestine - Refugees - SOCHUM - 90s</p><p>3. Pakistan - Cybersecurity - DISEC - 60s</p><button class="btn2" onclick="show('speech',document.querySelectorAll('nav button')[2])">Make New Speech</button></div>
+</div>
+
+<div class="card" style="margin-top:14px;"><h3>Your Path</h3><p>Week 1: Make 5 speeches &nbsp;|&nbsp; Week 2: Answer 10 POIs &nbsp;|&nbsp; Week 3: Write 1 Position Paper &nbsp;|&nbsp; Week 4: Attend 1 MUN</p></div>
+</div>
+</div>
+
+</div>
+
+<!-- MUN DETAILS MODAL -->
+<div id="munModal" class="modal" onclick="if(event.target===this) closeModal()">
+<div class="modal-box">
+<div style="display:flex;justify-content:space-between;"><h2 id="modalTitle">MUN Details</h2><button class="btn2" onclick="closeModal()">Close</button></div>
+<div id="modalBody"></div>
+</div>
+</div>
 
 <script>
-function updateDashboard(){
-  document.getElementById('dashSpeech').innerText = localStorage.getItem('gavel_speeches') || '0';
-  document.getElementById('dashPoi').innerText = localStorage.getItem('gavel_poi') || '0';
-  document.getElementById('dashMun').innerText = localStorage.getItem('gavel_mun_count') || '0';
-  const name = localStorage.getItem('gavel_name');
-  if(name) document.getElementById('userName').value = name;
-  const mc = localStorage.getItem('gavel_mun_count');
-  if(mc) document.getElementById('munCount').value = mc;
+const API = "http://127.0.0.1:8000";
+let ALL_CITIES = [];
+function show(id, btn){
+  ["home","service","speech","muns","account"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  if(id==="muns") loadMuns();
+  window.scrollTo(0,0);
 }
-function saveProfile(){
-  const name = document.getElementById('userName').value;
-  const mc = document.getElementById('munCount').value || '0';
-  localStorage.setItem('gavel_name', name);
-  localStorage.setItem('gavel_mun_count', mc);
-  document.getElementById('profileSaved').innerText = "Saved! Welcome, " + name + " - You have done " + mc + " MUNs!";
-  updateDashboard();
+async function makeSpeech(){
+  const fd = new FormData();
+  fd.append("country", document.getElementById("country").value);
+  fd.append("committee", document.getElementById("committee").value);
+  fd.append("topic", document.getElementById("topic").value);
+  fd.append("stance", document.getElementById("stance").value);
+  fd.append("duration", document.getElementById("duration").value);
+  fd.append("language", document.getElementById("language").value);
+  const res = await fetch(API+"/speech",{method:"POST",body:fd});
+  const data = await res.json();
+  document.getElementById("speechOut").innerText = data.speech;
+  resetTimer();
+}
+async function loadPOI(){
+  const topic = document.getElementById("poiTopic").value;
+  const res = await fetch(API+"/poi?topic="+encodeURIComponent(topic));
+  const data = await res.json();
+  let html = "";
+  data.questions.forEach((item,i)=>{
+    html += `<div style="background:#071A33;border:1px solid #1E3A5F;padding:14px;border-radius:12px;margin-bottom:10px;"><b>Q${i+1}: ${item.q}</b><br><button class="btn2" onclick="document.getElementById('ans${i}').classList.toggle('hidden')">Reveal Answer</button><div id="ans${i}" class="hidden" style="background:#123A5F;padding:12px;border-radius:10px;margin-top:10px;border-left:3px solid #C9A227;"><b>Model Answer:</b><br>${item.a}</div></div>`;
+  });
+  document.getElementById("poiList").innerHTML = html;
+}
+async function makePaper(){
+  const fd = new FormData();
+  fd.append("country", document.getElementById("ppCountry").value);
+  fd.append("committee", document.getElementById("ppCommittee").value);
+  fd.append("topic", document.getElementById("ppTopic").value);
+  const res = await fetch(API+"/position-paper",{method:"POST",body:fd});
+  const data = await res.json();
+  document.getElementById("paperOut").innerText = data.paper;
 }
 async function loadMuns(){
   try{
-    const res = await fetch('http://127.0.0.1:8000/muns');
+    const res = await fetch(API+"/muns-by-city");
     const data = await res.json();
-    let html = "";
-    data.muns.forEach(m => {
-      html += `<div class="mun-item"><b>${m.name}</b><br><span style="color:#94A3B8;font-size:13px;">${m.city} | ${m.date} | Fee: ${m.fee}</span><br><span style="color:#C9A227;font-size:13px;">${m.level} - ${m.status}</span><br><span style="font-size:12px;color:#94A3B8;">${m.link}</span></div>`;
+    ALL_CITIES = data.cities;
+    renderMuns();
+    renderFeatured();
+  }catch(e){ document.getElementById("munList").innerHTML = "Could not load MUNs. Make sure server is running."; }
+}
+function renderMuns(){
+  const filter = document.getElementById("cityFilter").value;
+  let html = "";
+  ALL_CITIES.filter(c=>filter==="All"||c.city===filter).forEach(city=>{
+    html += `<h3 style="font-size:20px;color:#C9A227;border-bottom:1px solid #1E3A5F;padding-bottom:8px;margin-top:22px;">${city.city}</h3>`;
+    city.schools.forEach(school=>{
+      html += `<div style="margin-top:14px;"><b style="font-size:16px;">${school.school}</b>`;
+      school.campuses.forEach(campus=>{
+        html += `<p style="color:#94A3B8;font-size:13px;margin:6px 0;">Campus: ${campus.campus}</p><div class="mun-grid">`;
+        campus.muns.forEach(m=>{
+          const mid = (city.city+"-"+school.school+"-"+m.name).replace(/[^a-zA-Z0-9]/g,"");
+          html += `<div class="mun-card" onclick="openMun('${city.city}','${school.school.replace(/'/g,"")}','${campus.campus.replace(/'/g,"")}','${m.name.replace(/'/g,"")}')"><div class="mun-top"><b>${m.name}</b><span class="badge ${m.status.includes('Open')?'badge-green':m.status.includes('Not')?'badge-red':'badge-grey'}">${m.status}</span></div><div class="mun-body"><p>${m.date}</p><p class="fee">Fee: ${m.fee}</p><p>${m.check_text}</p></div><div class="mun-footer"><span class="link-gold">View Details →</span><span style="font-size:12px;color:#94A3B8;">Source: ${m.source}</span></div></div>`;
+        });
+        html += `</div>`;
+      });
+      html += `</div>`;
     });
-    document.getElementById('munList').innerHTML = html;
-  } catch(e){ document.getElementById('munList').innerHTML = "Could not load MUNs. Make sure server is running."; }
+  });
+  document.getElementById("munList").innerHTML = html;
 }
-async function makeSpeech(){
-  const country=document.getElementById('country').value;
-  const topic=document.getElementById('topic').value;
-  const tone=document.getElementById('tone').value;
-  document.getElementById('result').innerHTML="<h2>Building your speech...</h2>";
-  const res=await fetch(`http://127.0.0.1:8000/speech?country=${country}&topic=${topic}&tone=${tone}`);
-  const data=await res.json();
-  let facts=""; data.facts.forEach(f=>facts+=`<div class="fact">${f}</div>`);
-  document.getElementById('result').innerHTML=`<h2>${data.country} - ${data.topic}</h2><span class="stat">${data.tone}</span><span class="stat">${data.estimated_time_sec} sec</span><span class="stat">${data.word_count} words</span><div class="speech-box">${data.speech}</div><div class="roman-box"><b>Roman Urdu Version:</b><br>${data.roman_urdu || 'Coming soon'}</div><h3 style="margin-top:16px;">Real Facts</h3>${facts}<p style="margin-top:12px;"><b>Allies:</b> ${data.allies.join(', ')}</p><p style="margin-top:6px;color:#94A3B8;font-size:13px;">Source: ${data.source}</p><button class="btn-gold" style="margin-top:14px;" onclick="navigator.clipboard.writeText('${data.speech.replace(/'/g,"")}');alert('Copied!')">Copy Speech</button>`;
-  let sc = parseInt(localStorage.getItem('gavel_speeches') || '0') + 1;
-  localStorage.setItem('gavel_speeches', sc);
-  updateDashboard();
+function renderFeatured(){
+  let flat = [];
+  ALL_CITIES.forEach(city=>city.schools.forEach(s=>s.campuses.forEach(c=>c.muns.forEach(m=>flat.push({city:city.city,school:s.school,campus:c.campus,m})) )));
+  let top = flat.slice(0,4);
+  let html = "";
+  top.forEach(item=>{
+    html += `<div class="mun-card" onclick="openMun('${item.city}','${item.school.replace(/'/g,"")}','${item.campus.replace(/'/g,"")}','${item.m.name.replace(/'/g,"")}')"><div class="mun-top"><b>${item.m.name}</b><span class="badge badge-green">${item.city}</span></div><div class="mun-body"><p>${item.m.date}</p><p class="fee">Fee: ${item.m.fee}</p><p>${item.school}</p></div><div class="mun-footer"><span class="link-gold">View Details →</span></div></div>`;
+  });
+  document.getElementById("featuredMuns").innerHTML = html;
 }
-async function makePaper(){
-  const country=document.getElementById('country').value;
-  const topic=document.getElementById('topic').value;
-  document.getElementById('paperResult').style.display="block";
-  document.getElementById('paper').innerHTML="Generating position paper...";
-  const res=await fetch(`http://127.0.0.1:8000/position-paper?country=${country}&topic=${topic}`);
-  const data=await res.json();
-  document.getElementById('paper').innerHTML=`<div class="paper-box">${data.paper}</div><p style="font-size:12px;color:#94A3B8;margin-top:8px;">${data.word_count} words - Ready to submit</p>`;
+function openMun(city, school, campus, name){
+  let found=null;
+  ALL_CITIES.forEach(c=>{ if(c.city===city) c.schools.forEach(s=>s.campuses.forEach(cp=>cp.muns.forEach(m=>{ if(m.name===name) found={city,school:s.school,campus:cp.campus,m}; }))) });
+  if(!found) return;
+  const m = found.m;
+  document.getElementById("modalTitle").innerText = m.name;
+  document.getElementById("modalBody").innerHTML = `
+  <div class="detail-row"><span>City</span><span>${found.city}</span></div>
+  <div class="detail-row"><span>School</span><span>${found.school}</span></div>
+  <div class="detail-row"><span>Campus / Venue</span><span>${found.campus}</span></div>
+  <div class="detail-row"><span>Date</span><span>${m.date}</span></div>
+  <div class="detail-row"><span>Fee</span><span>${m.fee}</span></div>
+  <div class="detail-row"><span>Status</span><span>${m.status}</span></div>
+  <div class="detail-row"><span>Source</span><span>${m.source}</span></div>
+  <p style="margin-top:14px;color:#FFD54F;font-size:13px;">${m.check_text}</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px;">
+    <a href="${m.website}" target="_blank" style="background:#1E3A5F;padding:12px;border-radius:10px;text-align:center;font-weight:700;">Website</a>
+    <a href="${m.instagram}" target="_blank" style="background:#1E3A5F;padding:12px;border-radius:10px;text-align:center;font-weight:700;color:#F48FB1;">Instagram</a>
+    <a href="${m.check_link}" target="_blank" style="background:#C9A227;color:#071A33;padding:12px;border-radius:10px;text-align:center;font-weight:800;">Check Exact Fee + Timing</a>
+  </div>
+  <p style="margin-top:12px;font-size:12px;color:#94A3B8;">If fee / timing is not published, always check official link before paying. GAVEL never guesses fees.</p>
+  `;
+  document.getElementById("munModal").classList.add("open");
 }
-let timeLeft=60, timerId=null;
-function startTimer(){clearInterval(timerId);timeLeft=60;document.getElementById('timer').innerText=timeLeft;document.getElementById('timer').style.color="#C9A227";timerId=setInterval(()=>{timeLeft--;document.getElementById('timer').innerText=timeLeft;if(timeLeft<=10)document.getElementById('timer').style.color="#FF5252";if(timeLeft<=0){clearInterval(timerId);alert("TIME UP!");}},1000);}
-function stopTimer(){clearInterval(timerId);}
-function resetTimer(){clearInterval(timerId);timeLeft=60;document.getElementById('timer').innerText=60;document.getElementById('timer').style.color="#C9A227";}
-async function getPOI(){
-  const topic=document.getElementById('topic').value;
-  const res=await fetch(`http://127.0.0.1:8000/poi?topic=${topic}`);
-  const data=await res.json();
-  const q = data.q || data.question;
-  const a = data.a || data.answer;
-  document.getElementById('poi').innerHTML=`<div class="poi-box"><b>Opponent asks:</b><br>"${q}"<br><br><i>Try to answer out loud in 30 seconds. No cheating!</i><br><br><button class="btn-gold" style="background:#C9A227;" onclick="document.getElementById('poiAnswer').style.display='block';this.style.display='none';">Show Answer - I Tried</button><div id="poiAnswer" style="display:none;background:white;padding:14px;border-radius:10px;margin-top:12px;color:#0A1628;"><b>Model Answer:</b><br>${a}</div></div>`;
-  let count = parseInt(localStorage.getItem('gavel_poi') || '0') + 1;
-  localStorage.setItem('gavel_poi', count);
-  updateDashboard();
-}
-updateDashboard();
+function closeModal(){ document.getElementById("munModal").classList.remove("open"); }
+function copyText(id){ navigator.clipboard.writeText(document.getElementById(id).innerText); alert("Copied!"); }
+function speakText(id){ const u = new SpeechSynthesisUtterance(document.getElementById(id).innerText); speechSynthesis.speak(u); }
+let timerInt=null, secs=60;
+function updateTimer(){ const m=String(Math.floor(secs/60)).padStart(2,"0"); const s=String(secs%60).padStart(2,"0"); document.getElementById("timerDisplay").innerText=m+":"+s; }
+function startTimer(){ if(timerInt) return; timerInt=setInterval(()=>{ if(secs>0){secs--; updateTimer();} else {clearInterval(timerInt); timerInt=null; alert("Time up!");} },1000); }
+function pauseTimer(){ clearInterval(timerInt); timerInt=null; }
+function resetTimer(){ pauseTimer(); secs=parseInt(document.getElementById("duration").value); updateTimer(); }
 loadMuns();
 </script>
 </body>
