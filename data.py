@@ -70,3 +70,81 @@ COUNTRIES = {
         }
     }
 }
+    "USA": {
+        ...
+    }
+    "USA": {
+        ...    "USA": {
+        ...
+    }
+}
+    
+    ,
+    "China": {
+        "allies": ["Pakistan", "Russia"],
+        "topics": {
+            "Climate Change": {
+                "position": "China is the largest developing country, we need common but differentiated responsibilities.",
+                "facts": ["China installed 50% of world's solar panels", "China aims for carbon neutrality by 2060"],
+                "solutions": ["South-South cooperation", "Green Belt and Road"],
+                "source": "UN Climate Report"
+            },
+            "Human Rights": {
+                "position": "Human rights must respect sovereignty and development rights.",
+                "facts": ["China lifted 800 million people out of poverty", "China has 56 ethnic groups living together"],
+                "solutions": ["Development first", "No interference in internal affairs"],
+                "source": "UNHRC"
+            }
+        }
+    },
+    "UK": {
+        "allies": ["USA", "France"],
+        "topics": {
+            "Climate Change": {
+                "position": "UK leads by example with net zero law.",
+                "facts": ["UK was first country to pass net zero law", "UK hosted COP26 in Glasgow"],
+                "solutions": ["Climate finance", "Offshore wind leadership"],
+                "source": "UK Govt"
+            },
+            "Human Rights": {
+                "position": "UK stands for freedom and rule of law.",
+                "facts": ["UK founded modern human rights law", "UK has independent judiciary"],
+                "solutions": ["Sanctions on violators", "Support free press"],
+                "source": "UK Govt"
+            }
+        }
+    },
+    "Saudi Arabia": {
+        "allies": ["Pakistan", "USA"],
+        "topics": {
+            "Climate Change": {
+                "position": "Oil countries must be part of solution, not blamed.",
+                "facts": ["Saudi Arabia plants 10 billion trees in Green Initiative", "Saudi invests in hydrogen energy"],
+                "solutions": ["Circular carbon economy", "Technology, not bans"],
+                "source": "Saudi Green Initiative"
+            },
+            "Human Rights": {
+                "position": "Human rights must respect Islamic values and culture.",
+                "facts": ["Saudi Arabia gave women right to drive in 2018", "Vision 2030 reforms are ongoing"],
+                "solutions": ["Gradual reform", "Dialogue with respect"],
+                "source": "UNHRC"
+            }
+        }
+    },
+    "Russia": {
+        "allies": ["China", "India"],
+        "topics": {
+            "Climate Change": {
+                "position": "Climate action must not be used as political weapon.",
+                "facts": ["Russia has 20% of world's forests", "Russia is major gas supplier"],
+                "solutions": ["Forest protection", "Nuclear energy"],
+                "source": "UN Climate Report"
+            },
+            "Human Rights": {
+                "position": "West uses human rights as excuse to interfere.",
+                "facts": ["Russia has diverse cultures", "Russia values traditional values"],
+                "solutions": ["Respect sovereignty", "No double standards"],
+                "source": "UNHRC"
+            }
+        }
+    }
