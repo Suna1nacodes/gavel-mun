@@ -31,6 +31,7 @@ select{width:100%;padding:14px;margin:7px 0 14px;border-radius:12px;background:#
 .timer-box{text-align:center;background:#0A1628;border:1px solid #1E3A5F;border-radius:16px;padding:18px;margin-top:10px}
 #timer{font-size:64px;font-weight:900;color:#C9A227}
 .poi-box{background:#FFF8E1;color:#3E2723;padding:16px;border-radius:12px;margin-top:12px;font-size:15px;line-height:1.6;border-left:4px solid #C9A227}
+.paper-box{background:white;color:#0A1628;padding:20px;border-radius:14px;margin-top:14px;white-space:pre-wrap;font-size:14px;line-height:1.65}
 .footer{text-align:center;color:#64748B;padding:26px;font-size:12px;border-top:1px solid #1E3A5F;margin-top:20px}
 </style>
 </head>
@@ -54,6 +55,7 @@ select{width:100%;padding:14px;margin:7px 0 14px;border-radius:12px;background:#
 <label>Tone</label>
 <select id="tone"><option>Diplomatic</option><option>Aggressive</option><option>Emotional</option></select>
 <button class="btn-gold" onclick="makeSpeech()">Build My Speech</button>
+<button class="btn-gold" style="background:white;margin-top:10px;" onclick="makePaper()">Generate Position Paper</button>
 <p style="font-size:12px;color:#94A3B8;margin-top:10px;text-align:center;">No AI phrases. No filler. Just clear, human speech.</p>
 </div>
 <div class="card" style="margin-top:18px;">
@@ -68,12 +70,18 @@ select{width:100%;padding:14px;margin:7px 0 14px;border-radius:12px;background:#
 <div id="poi"></div>
 </div>
 </div>
-<div><div class="card" id="result">
+<div>
+<div class="card" id="result">
 <h2>Your Speech Will Appear Here</h2>
 <p style="color:#94A3B8;line-height:1.7;">Select your country, topic and tone on the left, then click Build My Speech.<br><br>Try Pakistan / Climate Change / Aggressive first. It is the strongest one.</p>
-</div></div>
 </div>
-<div class="footer">GAVEL — MUN Speech Studio | 2026</div>
+<div class="card" id="paperResult" style="margin-top:18px;display:none;">
+<h2>Position Paper</h2>
+<div id="paper"></div>
+</div>
+</div>
+</div>
+<div class="footer">GAVEL - MUN Speech Studio | 2026</div>
 <script>
 async function makeSpeech(){
 const country=document.getElementById('country').value;
@@ -83,12 +91,21 @@ document.getElementById('result').innerHTML="<h2>Building your speech...</h2>";
 const res=await fetch(`http://127.0.0.1:8000/speech?country=${country}&topic=${topic}&tone=${tone}`);
 const data=await res.json();
 let facts=""; data.facts.forEach(f=>facts+=`<div class="fact">${f}</div>`);
-document.getElementById('result').innerHTML=`<h2>${data.country} — ${data.topic}</h2><span class="stat">${data.tone}</span><span class="stat">${data.estimated_time_sec} sec</span><span class="stat">${data.word_count} words</span><div class="speech-box">${data.speech}</div><h3 style="margin-top:16px;">Real Facts</h3>${facts}<p style="margin-top:12px;"><b>Allies:</b> ${data.allies.join(', ')}</p><p style="margin-top:6px;color:#94A3B8;font-size:13px;">Source: ${data.source}</p>`;
+document.getElementById('result').innerHTML=`<h2>${data.country} - ${data.topic}</h2><span class="stat">${data.tone}</span><span class="stat">${data.estimated_time_sec} sec</span><span class="stat">${data.word_count} words</span><div class="speech-box">${data.speech}</div><h3 style="margin-top:16px;">Real Facts</h3>${facts}<p style="margin-top:12px;"><b>Allies:</b> ${data.allies.join(', ')}</p><p style="margin-top:6px;color:#94A3B8;font-size:13px;">Source: ${data.source}</p><button class="btn-gold" style="margin-top:14px;" onclick="navigator.clipboard.writeText('${data.speech.replace(/'/g,"")}');alert('Copied!')">Copy Speech</button>`;
+}
+async function makePaper(){
+const country=document.getElementById('country').value;
+const topic=document.getElementById('topic').value;
+document.getElementById('paperResult').style.display="block";
+document.getElementById('paper').innerHTML="Generating position paper...";
+const res=await fetch(`http://127.0.0.1:8000/position-paper?country=${country}&topic=${topic}`);
+const data=await res.json();
+document.getElementById('paper').innerHTML=`<div class="paper-box">${data.paper}</div><p style="font-size:12px;color:#94A3B8;margin-top:8px;">${data.word_count} words - Ready to submit</p><button class="btn-gold" style="margin-top:10px;" onclick="navigator.clipboard.writeText(document.getElementById('paper').innerText);alert('Copied!')">Copy Position Paper</button>`;
 }
 let timeLeft=60, timerId=null;
-function startTimer(){clearInterval(timerId);timeLeft=60;document.getElementById('timer').innerText=timeLeft;timerId=setInterval(()=>{timeLeft--;document.getElementById('timer').innerText=timeLeft;if(timeLeft<=0){clearInterval(timerId);alert("TIME UP!");}},1000);}
+function startTimer(){clearInterval(timerId);timeLeft=60;document.getElementById('timer').innerText=timeLeft;document.getElementById('timer').style.color="#C9A227";timerId=setInterval(()=>{timeLeft--;document.getElementById('timer').innerText=timeLeft;if(timeLeft<=10)document.getElementById('timer').style.color="#FF5252";if(timeLeft<=0){clearInterval(timerId);alert("TIME UP!");}},1000);}
 function stopTimer(){clearInterval(timerId);}
-function resetTimer(){clearInterval(timerId);timeLeft=60;document.getElementById('timer').innerText=60;}
+function resetTimer(){clearInterval(timerId);timeLeft=60;document.getElementById('timer').innerText=60;document.getElementById('timer').style.color="#C9A227";}
 async function getPOI(){const topic=document.getElementById('topic').value;const res=await fetch(`http://127.0.0.1:8000/poi?topic=${topic}`);const data=await res.json();document.getElementById('poi').innerHTML=`<div class="poi-box"><b>Opponent asks:</b><br>"${data.question}"<br><br><i>You have 30 seconds to answer.</i></div>`;}
 </script>
 </body>
