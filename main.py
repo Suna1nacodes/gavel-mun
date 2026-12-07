@@ -1,4 +1,4 @@
-# GAVEL - MUN Speech App
+# GAVEL - MUN Speech App - Vercel Ready
 from fastapi import FastAPI, Form
 from fastapi.responses import HTMLResponse, FileResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -9,33 +9,41 @@ from muns import get_muns, get_muns_by_city
 app = FastAPI(title="GAVEL")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
+# Helper - find file in root or parent (for Vercel api/ folder)
+def find_file(name):
+    here = os.path.dirname(__file__)
+    for p in [os.path.join(here, name), os.path.join(here, "..", name), os.path.join(os.getcwd(), name)]:
+        if os.path.exists(p):
+            return p
+    return None
+
 COUNTRIES = {
     "Pakistan": {"stance": "Sovereignty, development, peace, Kashmir, climate justice", "allies": "China, Turkiye, Saudi Arabia, OIC"},
-    "India": {"stance": "Development, security, regional leadership", "allies": "USA, Japan, 【entity-Australia¦canonical_name=Australia】, France"},
+    "India": {"stance": "Development, security, regional leadership", "allies": "USA, Japan, Australia, France"},
     "USA": {"stance": "Democracy, human rights, security, free markets", "allies": "UK, France, Japan, NATO"},
     "China": {"stance": "Sovereignty, development, non-interference, Belt and Road", "allies": "Russia, Pakistan, Global South"},
-    "UK": {"stance": "Human rights, rule of law, climate, multilateralism", "allies": "USA, 【entity-EU¦canonical_name=EU】, Commonwealth"},
+    "UK": {"stance": "Human rights, rule of law, climate, multilateralism", "allies": "USA, EU, Commonwealth"},
     "Russia": {"stance": "Sovereignty, multipolar world, security", "allies": "China, Belarus, BRICS"},
-    "France": {"stance": "Diplomacy, climate, human rights, 【entity-EU¦canonical_name=EU】 leadership", "allies": "Germany, 【entity-EU¦canonical_name=EU】, USA"},
-    "Germany": {"stance": "Climate, human rights, 【entity-EU¦canonical_name=EU】, multilateralism", "allies": "France, 【entity-EU¦canonical_name=EU】, USA"},
-    "Turkiye": {"stance": "Regional peace, Muslim world, mediation", "allies": "Pakistan, Azerbaijan, 【entity-Qatar¦canonical_name=Qatar】"},
+    "France": {"stance": "Diplomacy, climate, human rights, EU leadership", "allies": "Germany, EU, USA"},
+    "Germany": {"stance": "Climate, human rights, EU, multilateralism", "allies": "France, EU, USA"},
+    "Turkiye": {"stance": "Regional peace, Muslim world, mediation", "allies": "Pakistan, Azerbaijan, Qatar"},
     "Saudi Arabia": {"stance": "Islamic leadership, energy, Vision 2030", "allies": "USA, Pakistan, GCC"},
     "Iran": {"stance": "Sovereignty, resistance, regional influence", "allies": "Russia, China"},
-    "Israel": {"stance": "Security, self-defence, innovation", "allies": "USA, India, 【entity-UAE¦canonical_name=UAE】"},
+    "Israel": {"stance": "Security, self-defence, innovation", "allies": "USA, India, UAE"},
     "Palestine": {"stance": "Self-determination, occupation end, human rights", "allies": "Arab League, OIC, Global South"},
-    "Ukraine": {"stance": "Sovereignty, territorial integrity, democracy", "allies": "USA, 【entity-EU¦canonical_name=EU】, UK"},
-    "Japan": {"stance": "Peace, disarmament, development aid", "allies": "USA, India, 【entity-Australia¦canonical_name=Australia】"},
+    "Ukraine": {"stance": "Sovereignty, territorial integrity, democracy", "allies": "USA, EU, UK"},
+    "Japan": {"stance": "Peace, disarmament, development aid", "allies": "USA, India, Australia"},
 }
 
 POI_BANK = {
     "Climate Change": [
         {"q": "Your country is a top polluter, how can you lecture us on climate?", "a": "We accept our share of responsibility. That is why we are investing in renewables and asking for a fair transition, not exemption."},
-        {"q": "【entity-Who¦canonical_name=WHO】 will pay for loss and damage in poor countries?", "a": "Historical emitters must lead funding, but with transparent mechanisms so money reaches victims, not bureaucracy."},
+        {"q": " Who will pay for loss and damage in poor countries?", "a": "Historical emitters must lead funding, but with transparent mechanisms so money reaches victims, not bureaucracy."},
         {"q": "Is your climate pledge realistic or just a promise?", "a": "It is backed by our national plan, budget allocation, and yearly reporting. We invite this committee to hold us accountable."},
     ],
     "Cybersecurity": [
         {"q": "How do you protect privacy while increasing surveillance?", "a": "Security without rights is not security. We support oversight, warrants, and clear limits on state power."},
-        {"q": "【entity-Who¦canonical_name=WHO】 is responsible when a state hacks another state?", "a": "Attribution must be evidence-based. We need an international norm, not accusations without proof."},
+        {"q": " Who is responsible when a state hacks another state?", "a": "Attribution must be evidence-based. We need an international norm, not accusations without proof."},
         {"q": "Should AI weapons be banned?", "a": "Fully autonomous lethal weapons must be banned. Human control must remain in every decision to use force."},
     ],
     "Refugees": [
@@ -44,7 +52,7 @@ POI_BANK = {
     ],
     "General": [
         {"q": "Your speech sounds good, but what is your concrete solution?", "a": "Our solution has three steps: immediate action, a funded mechanism, and a review body to report back in 6 months."},
-        {"q": "How will you fund your proposal?", "a": "Through existing 【entity-UN¦canonical_name=UN】 budgets, voluntary contributions, and public-private partnerships, with full transparency."},
+        {"q": "How will you fund your proposal?", "a": "Through existing UN budgets, voluntary contributions, and public-private partnerships, with full transparency."},
         {"q": "Why should we trust your country on this issue?", "a": "Judge us by our record and our commitments here today, not by stereotypes. We are ready to be held accountable."},
     ]
 }
@@ -55,18 +63,22 @@ def home():
 
 @app.get("/app", response_class=HTMLResponse)
 def serve_app():
-    path = os.path.join(os.path.dirname(__file__), "index.html")
+    path = find_file("index.html")
+    if not path:
+        return "<h2>index.html not found</h2>"
     with open(path, encoding="utf-8") as f:
         return f.read()
 
 @app.get("/logo.png")
 def serve_logo():
-    path = os.path.join(os.path.dirname(__file__), "logo.png")
+    path = find_file("logo.png")
+    if not path:
+        return {"error": "logo not found"}
     return FileResponse(path, media_type="image/png")
 
 @app.get("/manifest.json")
 def serve_manifest():
-    return {"name": "GAVEL - MUN Speech App", "short_name": "GAVEL", "start_url": "/app", "display": "standalone", "background_color": "#071A33", "theme_color": "#0A2540", "icons": [{"src": "/logo.png", "sizes": "512x512", "type": "image/png"}]}
+    return {"name": "GAVEL - MUN Speech App", "short_name": "GAVEL", "start_url": "/app", "display": "standalone", "background_color": "#04122B", "theme_color": "#04122B", "icons": [{"src": "/logo.png", "sizes": "512x512", "type": "image/png"}]}
 
 @app.get("/muns")
 def muns():
@@ -122,23 +134,27 @@ c) A review mechanism to report progress in six months.
 @app.post("/signup")
 def signup(name: str = Form(...), email: str = Form(...), city: str = Form("")):
     lead = {"name": name, "email": email, "city": city, "date": datetime.now().isoformat()}
-    path = os.path.join(os.path.dirname(__file__), "leads.json")
-    leads = []
-    if os.path.exists(path):
-        try:
-            with open(path, encoding="utf-8") as f:
-                leads = json.load(f)
-        except:
-            leads = []
-    leads.append(lead)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(leads, f, indent=2)
+    # On Vercel file system is read-only, so don't crash if can't save
+    try:
+        path = find_file("leads.json") or os.path.join(os.path.dirname(__file__), "leads.json")
+        leads = []
+        if os.path.exists(path):
+            try:
+                with open(path, encoding="utf-8") as f:
+                    leads = json.load(f)
+            except:
+                leads = []
+        leads.append(lead)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(leads, f, indent=2)
+    except:
+        pass
     return {"ok": True}
 
 @app.get("/leads")
 def get_leads():
-    path = os.path.join(os.path.dirname(__file__), "leads.json")
-    if not os.path.exists(path):
+    path = find_file("leads.json")
+    if not path:
         return {"count": 0, "leads": []}
     with open(path, encoding="utf-8") as f:
         leads = json.load(f)
