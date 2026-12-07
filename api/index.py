@@ -1,10 +1,15 @@
 import os
+import json
+import urllib.request
 from fastapi import FastAPI, Form
 from fastapi.responses import HTMLResponse, FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="GAVEL")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+# Google Sheet - GAVEL Leads
+GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwUIaEWpY0FWQyiW1ykoyZE8NV6bXmOsXtuULqL7L8pAM1Xm864c1ECJPZ6L3_XFOY/exec"
 
 def find_file(name):
     here = os.path.dirname(__file__)
@@ -93,5 +98,12 @@ def position_paper(country: str = Form(...), committee: str = Form(...), topic: 
 
 @app.post("/signup")
 def signup(name: str = Form(...), email: str = Form(...), city: str = Form("")):
+    try:
+        data = json.dumps({"name": name, "email": email, "city": city}).encode("utf-8")
+        req = urllib.request.Request(GOOGLE_SHEET_URL, data=data, headers={"Content-Type": "application/json"})
+        urllib.request.urlopen(req, timeout=5)
+    except Exception as e:
+        print("Sheet error:", e)
     return {"ok": True}
-    handler = app
+
+handler = app
