@@ -17,14 +17,6 @@ GAVEL helps MUN beginners and Best Delegates write realistic speeches built on r
 
 **Live app:** https://gavel-mun-theta.vercel.app/
 
-## What's New
-
-- Fixed Vercel routing: no `vercel.json`, and a single backend in `api/index.py`
-- Google Sheet leads tracking for every signup
-- Speech Builder now supports **120-second** speeches
-- Continue button always opens the app, even if the Google Sheet is slow
-- Example name on the signup form is **Aina**; no personal name is pre-filled
-
 ## Features
 
 ### 1. Splash and Signup
