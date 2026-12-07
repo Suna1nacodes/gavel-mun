@@ -60,8 +60,6 @@ nav button.active,nav button:hover{background:#C9A227;color:#071A33;border-color
 .card .price{font-size:22px;color:#C9A227;font-weight:800;margin:10px 0}
 .badge{display:inline-block;background:#C9A227;color:#071A33;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800}
 .badge-green{background:#22C55E;color:white}
-.badge-red{background:#EF4444;color:white}
-.badge-grey{background:#334155;color:white}
 label{font-size:13px;color:#CBD5E1;display:block;margin:12px 0 5px}
 input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #1E3A5F;background:#04122B;color:white;font-size:14px}
 textarea{min-height:90px}
@@ -201,7 +199,7 @@ textarea{min-height:90px}
 </div>
 <div id="munModal" class="modal" onclick="if(event.target===this) closeModal()"><div class="modal-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><h2 id="modalTitle">MUN Details</h2><button class="btn2" onclick="closeModal()">Close</button></div><div id="modalBody"></div></div></div>
 <script>
-const API = window.location.origin;
+const API = window.location.origin + "/api/index";
 let ALL_CITIES = [];
 window.onload = function(){
   const saved = localStorage.getItem("gavel_user");
@@ -224,7 +222,6 @@ async function enterApp(){
   btn.disabled = true;
   const user = {name, email, city};
   localStorage.setItem("gavel_user", JSON.stringify(user));
-  // Try to save to Sheet, but NEVER block - always open app even if Sheet is slow
   try{
     const fd = new FormData(); fd.append("name", name); fd.append("email", email); fd.append("city", city);
     const controller = new AbortController();
@@ -290,7 +287,6 @@ async function loadMuns(){
     const data = await res.json();
     ALL_CITIES = data.cities; renderMuns(); renderFeatured();
   }catch(e){
-    // Fallback - show simple MUNs if backend fails
     try{
       const res2 = await fetch(API+"/muns");
       const d2 = await res2.json();
@@ -305,7 +301,6 @@ async function loadMuns(){
 function renderMuns(){
   const filter = document.getElementById("cityFilter").value;
   let html = "";
-  // Handle both formats: cities array or simple list
   if(!ALL_CITIES || ALL_CITIES.length===0) return;
   if(ALL_CITIES[0].city){
     ALL_CITIES.filter(c=>filter==="All"||c.city===filter).forEach(city=>{
