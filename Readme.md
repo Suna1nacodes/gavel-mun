@@ -56,11 +56,6 @@ Dates and fees are shown only when they are known. When they aren't, GAVEL links
 ### 6. Account and Dashboard
 Track your MUN count, speeches made, and POIs practised on your journey from Beginner to Best Delegate. Your name is stored only on your own device (`localStorage`), so other users never see it.
 
-### 7. Leads and Analytics
-- Every signup (name, Gmail, city) is saved to a **Google Sheet** through Google Apps Script. It's free and needs no card.
-- **Vercel Analytics** shows visitors and page views.
-- The Google Sheet or AppSheet shows Total Entries, Unique Cities, and Latest Date, so you can see how many people have tried GAVEL.
-
 ## Tech Stack
 
 | Layer | Technology |
