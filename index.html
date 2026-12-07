@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><title>GAVEL - MUN Speech Builder</title>
+<style>
+body { font-family: Arial; padding: 20px; background: #FFF8E7; max-width: 800px; margin: auto; }
+select, button { padding: 12px; margin: 5px; font-size: 16px; border-radius: 8px; }
+button { background: black; color: white; cursor: pointer; }
+.card { background: white; padding: 20px; border-radius: 12px; margin-top: 20px; }
+.fact { background: #E8F5E9; padding: 10px; margin: 5px 0; border-radius: 8px; }
+</style></head>
+<body>
+<h1>🔨 GAVEL</h1>
+<p>Speeches that sound like YOU, not like ChatGPT. <b>FREE Version</b></p>
+<label>Your Country:</label><br>
+<select id="country"><option>Pakistan</option><option>India</option><option>USA</option></select><br>
+<label>Topic:</label><br>
+<select id="topic"><option>Climate Change</option><option>Human Rights</option></select><br>
+<label>Tone:</label><br>
+<select id="tone"><option>Diplomatic</option><option>Aggressive</option><option>Emotional</option></select><br><br>
+<button onclick="makeSpeech()">🔨 Build My Speech</button>
+<div id="result"></div>
+<script>
+async function makeSpeech(){
+  const country = document.getElementById('country').value;
+  const topic = document.getElementById('topic').value;
+  const tone = document.getElementById('tone').value;
+  document.getElementById('result').innerHTML = "Building...";
+  const res = await fetch(`http://127.0.0.1:8000/speech?country=${country}&topic=${topic}&tone=${tone}`);
+  const data = await res.json();
+  let facts = "";
+  data.facts.forEach(f => facts += `<div class="fact">✅ ${f}</div>`);
+  document.getElementById('result').innerHTML = `<div class="card"><h2>${data.country} - ${data.topic} (${data.tone})</h2><p><b>⏱️ ${data.estimated_time_sec} sec | ${data.word_count} words</b></p><p style="font-size:18px; line-height:1.6;">${data.speech}</p><h3>📊 Real Facts:</h3>${facts}<h3>🤝 Allies:</h3><p>${data.allies.join(', ')}</p><h3>📚 Source:</h3><p>${data.source}</p></div>`;
+}
+</script>
+</body>
+</html>
