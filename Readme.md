@@ -7,7 +7,6 @@
 **Pakistan's MUN speech app. Speak like a Best Delegate.**
 
 [![Live App](https://img.shields.io/badge/Live%20App-gavel--mun--theta.vercel.app-04122B?style=for-the-badge)](https://gavel-mun-theta.vercel.app/)
-![Python](https://img.shields.io/badge/Python-FastAPI-04122B?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-04122B?style=for-the-badge)
 
 </div>
