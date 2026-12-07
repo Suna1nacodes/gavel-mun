@@ -12,15 +12,7 @@ app = FastAPI(title="GAVEL")
 def home():
     return {
         "message": "GAVEL is alive!",
-        "countries": list(COUNTRIES.keys()),
-        "features": [
-            "speech",
-            "poi-with-hidden-answer",
-            "position-paper",
-            "roman-urdu",
-            "upcoming-muns-pakistan",
-            "my-account-dashboard"
-        ]
+        "countries": list(COUNTRIES.keys())
     }
 
 @app.get("/speech")
@@ -29,9 +21,6 @@ def get_speech(country: str, topic: str, tone: str = "Diplomatic"):
 
 @app.get("/poi")
 def get_poi(topic: str):
-    # Returns both question and answer
-    # Frontend HIDES answer until user clicks "Show Answer"
-    # Example return: {"q": "...", "a": "..."}
     result = get_random_poi(topic)
     return {
         "topic": topic,
@@ -45,6 +34,7 @@ def get_poi(topic: str):
 def get_position_paper(country: str, topic: str):
     return build_position_paper(country, topic)
 
+# FEATURE 3 - UPCOMING MUNS IN PAKISTAN
 @app.get("/muns")
 def get_upcoming_muns():
     return {"muns": get_muns()}

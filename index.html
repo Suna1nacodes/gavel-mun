@@ -22,16 +22,21 @@ body{font-family:Inter,'Segoe UI',Arial,sans-serif;background:#050E1F;color:whit
 .card{background:#0F2340;border:1px solid #1E3A5F;border-radius:20px;padding:22px}
 .card h2{font-size:19px;margin-bottom:14px;color:white}
 label{font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:1px;font-weight:700}
-select{width:100%;padding:14px;margin:7px 0 14px;border-radius:12px;background:#0A1628;color:white;font-size:16px;border:1px solid #1E3A5F}
+select,input{width:100%;padding:14px;margin:7px 0 14px;border-radius:12px;background:#0A1628;color:white;font-size:16px;border:1px solid #1E3A5F}
 .btn-gold{width:100%;padding:15px;background:#C9A227;color:#050E1F;border:none;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer}
 .btn-white{padding:10px 18px;background:white;color:#0A1628;border:none;border-radius:999px;font-weight:700;cursor:pointer;margin:4px}
 .stat{display:inline-block;background:rgba(201,162,39,.15);border:1px solid #C9A227;color:#C9A227;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;margin:4px 4px 0 0}
 .speech-box{background:white;color:#0A1628;padding:20px;border-radius:14px;line-height:1.75;font-size:17px;margin-top:14px}
+.roman-box{background:#0A1628;color:white;padding:16px;border-radius:14px;margin-top:12px;line-height:1.7;font-size:15px;border:1px solid #C9A227}
 .fact{background:#E8F5E9;color:#1B5E20;padding:10px 12px;margin:6px 0;border-radius:10px;font-size:14px}
 .timer-box{text-align:center;background:#0A1628;border:1px solid #1E3A5F;border-radius:16px;padding:18px;margin-top:10px}
 #timer{font-size:64px;font-weight:900;color:#C9A227}
 .poi-box{background:#FFF8E1;color:#3E2723;padding:16px;border-radius:12px;margin-top:12px;font-size:15px;line-height:1.6;border-left:4px solid #C9A227}
 .paper-box{background:white;color:#0A1628;padding:20px;border-radius:14px;margin-top:14px;white-space:pre-wrap;font-size:14px;line-height:1.65}
+.mun-item{background:#0A1628;padding:14px;border-radius:12px;margin-top:10px;border:1px solid #1E3A5F}
+.dash-box{background:#0A1628;padding:14px;border-radius:12px;text-align:center}
+.dash-box b{font-size:24px;color:#C9A227}
+.dash-box span{font-size:12px;color:#94A3B8}
 .footer{text-align:center;color:#64748B;padding:26px;font-size:12px;border-top:1px solid #1E3A5F;margin-top:20px}
 </style>
 </head>
@@ -44,6 +49,7 @@ select{width:100%;padding:14px;margin:7px 0 14px;border-radius:12px;background:#
 <h1>Speeches that sound like <em>you</em>,<br>not like AI.</h1>
 <p>Real facts. Real country position. Real human voice.<br>Built for MUN delegates.</p>
 </div>
+
 <div class="container">
 <div>
 <div class="card">
@@ -65,11 +71,12 @@ select{width:100%;padding:14px;margin:7px 0 14px;border-radius:12px;background:#
 <button class="btn-white" onclick="stopTimer()">Stop</button>
 <button class="btn-white" onclick="resetTimer()">Reset</button></div>
 <h2 style="margin-top:20px;">POI Practice</h2>
-<p style="color:#94A3B8;font-size:14px;">Practice answering tough questions from opponents.</p>
+<p style="color:#94A3B8;font-size:14px;">Practice answering tough questions. Try first, then reveal answer.</p>
 <button class="btn-gold" style="background:white;margin-top:12px;" onclick="getPOI()">Get a Tough Question</button>
 <div id="poi"></div>
 </div>
 </div>
+
 <div>
 <div class="card" id="result">
 <h2>Your Speech Will Appear Here</h2>
@@ -81,32 +88,102 @@ select{width:100%;padding:14px;margin:7px 0 14px;border-radius:12px;background:#
 </div>
 </div>
 </div>
+
+<!-- FEATURE 4 - MY ACCOUNT + UPCOMING MUNS -->
+<div class="container">
+<div class="card">
+<h2>My Account - My MUN Journey</h2>
+<p style="color:#94A3B8;font-size:14px;">Your progress is saved on this device.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px;">
+<div class="dash-box"><b id="dashSpeech">0</b><br><span>SPEECHES BUILT</span></div>
+<div class="dash-box"><b id="dashPoi">0</b><br><span>POIS PRACTICED</span></div>
+<div class="dash-box"><b id="dashMun">0</b><br><span>MUNS ATTENDED</span></div>
+</div>
+<label style="margin-top:16px;display:block;">Your Name</label>
+<input id="userName" placeholder="e.g. Sunaina">
+<label>How Many MUNs Have You Done?</label>
+<input id="munCount" type="number" placeholder="0">
+<button class="btn-gold" onclick="saveProfile()">Save My Profile</button>
+<p id="profileSaved" style="color:#94A3B8;font-size:13px;margin-top:8px;"></p>
+</div>
+
+<div class="card">
+<h2>Upcoming MUNs in Pakistan</h2>
+<p style="color:#94A3B8;font-size:14px;">Never miss a MUN again. Plan your next win.</p>
+<div id="munList">Loading MUNs...</div>
+</div>
+</div>
+
 <div class="footer">GAVEL - MUN Speech Studio | 2026</div>
+
 <script>
+function updateDashboard(){
+  document.getElementById('dashSpeech').innerText = localStorage.getItem('gavel_speeches') || '0';
+  document.getElementById('dashPoi').innerText = localStorage.getItem('gavel_poi') || '0';
+  document.getElementById('dashMun').innerText = localStorage.getItem('gavel_mun_count') || '0';
+  const name = localStorage.getItem('gavel_name');
+  if(name) document.getElementById('userName').value = name;
+  const mc = localStorage.getItem('gavel_mun_count');
+  if(mc) document.getElementById('munCount').value = mc;
+}
+function saveProfile(){
+  const name = document.getElementById('userName').value;
+  const mc = document.getElementById('munCount').value || '0';
+  localStorage.setItem('gavel_name', name);
+  localStorage.setItem('gavel_mun_count', mc);
+  document.getElementById('profileSaved').innerText = "Saved! Welcome, " + name + " - You have done " + mc + " MUNs!";
+  updateDashboard();
+}
+async function loadMuns(){
+  try{
+    const res = await fetch('http://127.0.0.1:8000/muns');
+    const data = await res.json();
+    let html = "";
+    data.muns.forEach(m => {
+      html += `<div class="mun-item"><b>${m.name}</b><br><span style="color:#94A3B8;font-size:13px;">${m.city} | ${m.date} | Fee: ${m.fee}</span><br><span style="color:#C9A227;font-size:13px;">${m.level} - ${m.status}</span><br><span style="font-size:12px;color:#94A3B8;">${m.link}</span></div>`;
+    });
+    document.getElementById('munList').innerHTML = html;
+  } catch(e){ document.getElementById('munList').innerHTML = "Could not load MUNs. Make sure server is running."; }
+}
 async function makeSpeech(){
-const country=document.getElementById('country').value;
-const topic=document.getElementById('topic').value;
-const tone=document.getElementById('tone').value;
-document.getElementById('result').innerHTML="<h2>Building your speech...</h2>";
-const res=await fetch(`http://127.0.0.1:8000/speech?country=${country}&topic=${topic}&tone=${tone}`);
-const data=await res.json();
-let facts=""; data.facts.forEach(f=>facts+=`<div class="fact">${f}</div>`);
-document.getElementById('result').innerHTML=`<h2>${data.country} - ${data.topic}</h2><span class="stat">${data.tone}</span><span class="stat">${data.estimated_time_sec} sec</span><span class="stat">${data.word_count} words</span><div class="speech-box">${data.speech}</div><h3 style="margin-top:16px;">Real Facts</h3>${facts}<p style="margin-top:12px;"><b>Allies:</b> ${data.allies.join(', ')}</p><p style="margin-top:6px;color:#94A3B8;font-size:13px;">Source: ${data.source}</p><button class="btn-gold" style="margin-top:14px;" onclick="navigator.clipboard.writeText('${data.speech.replace(/'/g,"")}');alert('Copied!')">Copy Speech</button>`;
+  const country=document.getElementById('country').value;
+  const topic=document.getElementById('topic').value;
+  const tone=document.getElementById('tone').value;
+  document.getElementById('result').innerHTML="<h2>Building your speech...</h2>";
+  const res=await fetch(`http://127.0.0.1:8000/speech?country=${country}&topic=${topic}&tone=${tone}`);
+  const data=await res.json();
+  let facts=""; data.facts.forEach(f=>facts+=`<div class="fact">${f}</div>`);
+  document.getElementById('result').innerHTML=`<h2>${data.country} - ${data.topic}</h2><span class="stat">${data.tone}</span><span class="stat">${data.estimated_time_sec} sec</span><span class="stat">${data.word_count} words</span><div class="speech-box">${data.speech}</div><div class="roman-box"><b>Roman Urdu Version:</b><br>${data.roman_urdu || 'Coming soon'}</div><h3 style="margin-top:16px;">Real Facts</h3>${facts}<p style="margin-top:12px;"><b>Allies:</b> ${data.allies.join(', ')}</p><p style="margin-top:6px;color:#94A3B8;font-size:13px;">Source: ${data.source}</p><button class="btn-gold" style="margin-top:14px;" onclick="navigator.clipboard.writeText('${data.speech.replace(/'/g,"")}');alert('Copied!')">Copy Speech</button>`;
+  let sc = parseInt(localStorage.getItem('gavel_speeches') || '0') + 1;
+  localStorage.setItem('gavel_speeches', sc);
+  updateDashboard();
 }
 async function makePaper(){
-const country=document.getElementById('country').value;
-const topic=document.getElementById('topic').value;
-document.getElementById('paperResult').style.display="block";
-document.getElementById('paper').innerHTML="Generating position paper...";
-const res=await fetch(`http://127.0.0.1:8000/position-paper?country=${country}&topic=${topic}`);
-const data=await res.json();
-document.getElementById('paper').innerHTML=`<div class="paper-box">${data.paper}</div><p style="font-size:12px;color:#94A3B8;margin-top:8px;">${data.word_count} words - Ready to submit</p><button class="btn-gold" style="margin-top:10px;" onclick="navigator.clipboard.writeText(document.getElementById('paper').innerText);alert('Copied!')">Copy Position Paper</button>`;
+  const country=document.getElementById('country').value;
+  const topic=document.getElementById('topic').value;
+  document.getElementById('paperResult').style.display="block";
+  document.getElementById('paper').innerHTML="Generating position paper...";
+  const res=await fetch(`http://127.0.0.1:8000/position-paper?country=${country}&topic=${topic}`);
+  const data=await res.json();
+  document.getElementById('paper').innerHTML=`<div class="paper-box">${data.paper}</div><p style="font-size:12px;color:#94A3B8;margin-top:8px;">${data.word_count} words - Ready to submit</p>`;
 }
 let timeLeft=60, timerId=null;
 function startTimer(){clearInterval(timerId);timeLeft=60;document.getElementById('timer').innerText=timeLeft;document.getElementById('timer').style.color="#C9A227";timerId=setInterval(()=>{timeLeft--;document.getElementById('timer').innerText=timeLeft;if(timeLeft<=10)document.getElementById('timer').style.color="#FF5252";if(timeLeft<=0){clearInterval(timerId);alert("TIME UP!");}},1000);}
 function stopTimer(){clearInterval(timerId);}
 function resetTimer(){clearInterval(timerId);timeLeft=60;document.getElementById('timer').innerText=60;document.getElementById('timer').style.color="#C9A227";}
-async function getPOI(){const topic=document.getElementById('topic').value;const res=await fetch(`http://127.0.0.1:8000/poi?topic=${topic}`);const data=await res.json();document.getElementById('poi').innerHTML=`<div class="poi-box"><b>Opponent asks:</b><br>"${data.question}"<br><br><i>You have 30 seconds to answer.</i></div>`;}
+async function getPOI(){
+  const topic=document.getElementById('topic').value;
+  const res=await fetch(`http://127.0.0.1:8000/poi?topic=${topic}`);
+  const data=await res.json();
+  const q = data.q || data.question;
+  const a = data.a || data.answer;
+  document.getElementById('poi').innerHTML=`<div class="poi-box"><b>Opponent asks:</b><br>"${q}"<br><br><i>Try to answer out loud in 30 seconds. No cheating!</i><br><br><button class="btn-gold" style="background:#C9A227;" onclick="document.getElementById('poiAnswer').style.display='block';this.style.display='none';">Show Answer - I Tried</button><div id="poiAnswer" style="display:none;background:white;padding:14px;border-radius:10px;margin-top:12px;color:#0A1628;"><b>Model Answer:</b><br>${a}</div></div>`;
+  let count = parseInt(localStorage.getItem('gavel_poi') || '0') + 1;
+  localStorage.setItem('gavel_poi', count);
+  updateDashboard();
+}
+updateDashboard();
+loadMuns();
 </script>
 </body>
 </html>
