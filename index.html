@@ -202,7 +202,7 @@ textarea{min-height:90px}
 </div>
 <div id="munModal" class="modal" onclick="if(event.target===this) closeModal()"><div class="modal-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><h2 id="modalTitle">MUN Details</h2><button class="btn2" onclick="closeModal()">Close</button></div><div id="modalBody"></div></div></div>
 <script>
-const API = "http://127.0.0.1:8000";
+const API = window.location.origin;
 let ALL_CITIES = [];
 window.onload = function(){
   const saved = localStorage.getItem("gavel_user");
