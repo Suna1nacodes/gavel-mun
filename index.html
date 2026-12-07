@@ -11,13 +11,44 @@ button { background: black; color: white; cursor: pointer; }
 <body>
 <h1>🔨 GAVEL</h1>
 <p>Speeches that sound like YOU, not like ChatGPT. <b>FREE Version</b></p>
-<label>Your Country:</label><br>
-<select id="country"><option>Pakistan</option><option>India</option><option>USA</option></select><br>
-<label>Topic:</label><br>
+<label>Your Country:</label><br><label>Topic:</label><br>
+<select id="country"><option>Pakistan</option><option>India</option><option>USA</option><option>China</option><option>UK</option><option>Saudi Arabia</option><option>Russia</option></select>
 <select id="topic"><option>Climate Change</option><option>Human Rights</option></select><br>
 <label>Tone:</label><br>
 <select id="tone"><option>Diplomatic</option><option>Aggressive</option><option>Emotional</option></select><br><br>
 <button onclick="makeSpeech()">🔨 Build My Speech</button>
+<br><br>
+<h2>⏱️ Speech Timer (60 sec)</h2>
+<h1 id="timer" style="font-size:50px;">60</h1>
+<button onclick="startTimer()">▶️ Start Timer</button>
+<button onclick="stopTimer()">⏹️ Stop</button>
+
+<h2>❓ POI Practice - Can You Survive?</h2>
+<button onclick="getPOI()">🎯 Give Me A Tough Question</button>
+<div id="poi" style="background:#FFE0E0; padding:15px; border-radius:10px; margin-top:10px; font-size:18px;"></div>
+
+<script>
+let timeLeft = 60;
+let timerId = null;
+function startTimer(){
+  clearInterval(timerId);
+  timeLeft = 60;
+  document.getElementById('timer').innerText = timeLeft;
+  timerId = setInterval(() => {
+    timeLeft--;
+    document.getElementById('timer').innerText = timeLeft;
+    if(timeLeft <= 10) document.getElementById('timer').style.color = "red";
+    if(timeLeft <= 0){ clearInterval(timerId); alert("⏰ TIME UP! Stop speaking!"); }
+  }, 1000);
+}
+function stopTimer(){ clearInterval(timerId); }
+async function getPOI(){
+  const topic = document.getElementById('topic').value;
+  const res = await fetch(`http://127.0.0.1:8000/poi?topic=${topic}`);
+  const data = await res.json();
+  document.getElementById('poi').innerHTML = `<b>Opponent asks:</b><br>"${data.question}"<br><br><i>⏱️ You have 30 seconds to answer! Try it out loud!</i>`;
+}
+</script>
 <div id="result"></div>
 <script>
 async function makeSpeech(){
