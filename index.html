@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GAVEL - Speak Like a Best Delegate</title>
 <link rel="icon" href="/logo.png">
-<link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#04122B">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -13,7 +12,7 @@ body{background:#04122B;color:#E2E8F0;font-family:Inter,system-ui,Arial,sans-ser
 a{color:#4FC3F7;text-decoration:none}
 #splash{position:fixed;inset:0;z-index:200;background:#04122B;display:flex;align-items:flex-start;justify-content:center;padding:12px 16px;overflow-y:auto}
 .splash-box{max-width:380px;width:100%;text-align:center;padding-top:8px;padding-bottom:16px}
-.splash-box img{width:92px;height:92px;border-radius:22px;border:2px solid #C9A227;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,0.5);background:#04122B}
+.splash-box img{width:92px;height:92px;border-radius:22px;border:2px solid #C9A227;object-fit:cover;background:#04122B}
 .splash-box h1{font-size:30px;letter-spacing:5px;margin:8px 0 2px}
 .splash-box h1 span{color:#C9A227}
 .splash-box p{color:#CBD5E1;font-size:13px;margin-bottom:12px}
@@ -106,12 +105,12 @@ textarea{min-height:90px}
 <h3>Welcome to GAVEL</h3>
 <p>Get free speeches, POI practice, and real MUNs in Pakistan.</p>
 <label>Your Full Name</label>
-<input placeholder="Your Name - e.g. Aina">
+<input id="userName" placeholder="Your Name - e.g. Aina">
 <label>Your Gmail</label>
-<input id="userEmail" type="email" placeholder="e.g. name@gmail.com">
+<input id="userEmail" type="email" placeholder="Your Gmail - e.g. aina@gmail.com">
 <label>Your City</label>
 <select id="userCity"><option>Lahore</option><option>Islamabad</option><option>Karachi</option><option>Rawalpindi</option><option>Other</option></select>
-<button class="splash-btn" onclick="enterApp()">Continue to GAVEL →</button>
+<button class="splash-btn" id="continueBtn" onclick="enterApp()">Continue to GAVEL →</button>
 <button class="splash-skip" onclick="skipSplash()">Skip for now</button>
 <p style="font-size:11px;color:#94A3B8;margin-top:8px;text-align:center;">We will only email you about new MUNs + new features. No spam.</p>
 </div>
@@ -132,7 +131,7 @@ textarea{min-height:90px}
 <button onclick="show('account',this)">My Account</button>
 </nav>
 </header>
-<div class="wrap">
+<div class="wrap" id="mainApp">
 <div id="home">
 <div class="hero">
 <div>
@@ -160,7 +159,7 @@ textarea{min-height:90px}
 <button class="btn" onclick="show('service',document.querySelectorAll('nav button')[1])">See Our Service</button>
 </div>
 </div>
-<div class="section"><h2>How It Works</h2><p class="sub">From zero to Best Delegate in 3 steps.</p><div class="grid3"><div class="card"><span class="badge">STEP 1</span><h3 style="margin-top:10px;">Pick Your Country + Topic</h3><p>Choose Pakistan, USA, China, Palestine, etc. and your committee - UNHRC, UNSC, DISEC, WHO.</p></div><div class="card"><span class="badge">STEP 2</span><h3 style="margin-top:10px;">Generate + Practice</h3><p>Get a real speech, practice POIs with hidden answers, and use the 60-second timer.</p></div><div class="card"><span class="badge">STEP 3</span><h3 style="margin-top:10px;">Attend a Real MUN</h3><p>Find MUNs in Lahore, Islamabad, Karachi - grouped by school + campus, with real fee or official link.</p></div></div></div>
+<div class="section"><h2>How It Works</h2><p class="sub">From zero to Best Delegate in 3 steps.</p><div class="grid3"><div class="card"><span class="badge">STEP 1</span><h3 style="margin-top:10px;">Pick Your Country + Topic</h3><p>Choose Pakistan, USA, China, Palestine, etc. and your committee - UNHRC, UNSC, DISEC, 【entity-WHO¦canonical_name=WHO】.</p></div><div class="card"><span class="badge">STEP 2</span><h3 style="margin-top:10px;">Generate + Practice</h3><p>Get a real speech, practice POIs with hidden answers, and use the 60-second timer.</p></div><div class="card"><span class="badge">STEP 3</span><h3 style="margin-top:10px;">Attend a Real MUN</h3><p>Find MUNs in Lahore, Islamabad, Karachi - grouped by school + campus, with real fee or official link.</p></div></div></div>
 <div class="section"><h2>Featured MUNs - Coming Soon</h2><p class="sub">Click any MUN to see full details, fee, and official links.</p><div id="featuredMuns" class="mun-grid">Loading...</div></div>
 </div>
 <div id="service" class="hidden">
@@ -176,7 +175,7 @@ textarea{min-height:90px}
 <div id="speech" class="hidden">
 <div class="card"><h2>Speech Builder</h2><p>Real stance, real structure. No AI-sounding filler.</p>
 <label>Country</label><select id="country"><option>Pakistan</option><option>India</option><option>USA</option><option>China</option><option>UK</option><option>France</option><option>Germany</option><option>Russia</option><option>Turkiye</option><option>Saudi Arabia</option><option>Iran</option><option>Israel</option><option>Palestine</option><option>Ukraine</option><option>Japan</option></select>
-<label>Committee</label><select id="committee"><option>UNHRC</option><option> UNSC</option><option>DISEC</option><option> WHO</option><option> UNEP</option><option>SOCHUM</option></select>
+<label>Committee</label><select id="committee"><option>UNHRC</option><option>UNSC</option><option>DISEC</option><option>【entity-WHO¦canonical_name=WHO】</option><option>【entity-UNEP¦canonical_name=UNEP】</option><option>SOCHUM</option></select>
 <label>Topic</label><input id="topic" value="Climate Change">
 <label>Your Stance (optional)</label><input id="stance" placeholder="e.g. Climate justice for developing countries">
 <label>Duration</label><select id="duration"><option value="60">60 seconds - Opening Speech</option><option value="90">90 seconds</option><option value="120">120 seconds</option></select>
@@ -220,13 +219,25 @@ async function enterApp(){
   const city = document.getElementById("userCity").value;
   if(!name){ alert("Please enter your name"); return; }
   if(!email || !email.includes("@")){ alert("Please enter a valid Gmail"); return; }
+  const btn = document.getElementById("continueBtn");
+  btn.innerText = "Opening GAVEL...";
+  btn.disabled = true;
   const user = {name, email, city};
   localStorage.setItem("gavel_user", JSON.stringify(user));
-  try{ const fd = new FormData(); fd.append("name", name); fd.append("email", email); fd.append("city", city); await fetch(API+"/signup", {method:"POST", body:fd}); }catch(e){}
+  // Try to save to Sheet, but NEVER block - always open app even if Sheet is slow
+  try{
+    const fd = new FormData(); fd.append("name", name); fd.append("email", email); fd.append("city", city);
+    const controller = new AbortController();
+    const timeout = setTimeout(()=>controller.abort(), 3000);
+    await fetch(API+"/signup", {method:"POST", body:fd, signal: controller.signal});
+    clearTimeout(timeout);
+  }catch(e){ console.log("Sheet save skipped, opening app anyway", e); }
   document.getElementById("splash").style.display = "none";
   document.getElementById("welcomeText").innerText = "Welcome, " + name + " • " + city;
   document.getElementById("accountName").innerText = name;
   document.getElementById("accountEmail").innerText = email + " • " + city;
+  btn.innerText = "Continue to GAVEL →";
+  btn.disabled = false;
 }
 function skipSplash(){ document.getElementById("splash").style.display = "none"; }
 function show(id, btn){
@@ -245,65 +256,91 @@ async function makeSpeech(){
   fd.append("stance", document.getElementById("stance").value);
   fd.append("duration", document.getElementById("duration").value);
   fd.append("language", document.getElementById("language").value);
-  const res = await fetch(API+"/speech",{method:"POST",body:fd});
-  const data = await res.json();
-  document.getElementById("speechOut").innerText = data.speech;
+  try{
+    const res = await fetch(API+"/speech",{method:"POST",body:fd});
+    const data = await res.json();
+    document.getElementById("speechOut").innerText = data.speech;
+  }catch(e){ document.getElementById("speechOut").innerText = "Could not generate speech. Please try again."; }
   resetTimer();
 }
 async function loadPOI(){
   const topic = document.getElementById("poiTopic").value;
-  const res = await fetch(API+"/poi?topic="+encodeURIComponent(topic));
-  const data = await res.json();
-  let html = "";
-  data.questions.forEach((item,i)=>{ html += `<div style="background:#04122B;border:1px solid #1E3A5F;padding:14px;border-radius:12px;margin-bottom:10px;"><b>Q${i+1}: ${item.q}</b><br><button class="btn2" onclick="document.getElementById('ans${i}').classList.toggle('hidden')">Reveal Answer</button><div id="ans${i}" class="hidden" style="background:#123A5F;padding:12px;border-radius:10px;margin-top:10px;border-left:3px solid #C9A227;"><b>Model Answer:</b><br>${item.a}</div></div>`; });
-  document.getElementById("poiList").innerHTML = html;
+  try{
+    const res = await fetch(API+"/poi?topic="+encodeURIComponent(topic));
+    const data = await res.json();
+    let html = "";
+    data.questions.forEach((item,i)=>{ html += `<div style="background:#04122B;border:1px solid #1E3A5F;padding:14px;border-radius:12px;margin-bottom:10px;"><b>Q${i+1}: ${item.q}</b><br><button class="btn2" onclick="document.getElementById('ans${i}').classList.toggle('hidden')">Reveal Answer</button><div id="ans${i}" class="hidden" style="background:#123A5F;padding:12px;border-radius:10px;margin-top:10px;border-left:3px solid #C9A227;"><b>Model Answer:</b><br>${item.a}</div></div>`; });
+    document.getElementById("poiList").innerHTML = html;
+  }catch(e){ document.getElementById("poiList").innerHTML = "Could not load POIs."; }
 }
 async function makePaper(){
   const fd = new FormData();
   fd.append("country", document.getElementById("ppCountry").value);
   fd.append("committee", document.getElementById("ppCommittee").value);
   fd.append("topic", document.getElementById("ppTopic").value);
-  const res = await fetch(API+"/position-paper",{method:"POST",body:fd});
-  const data = await res.json();
-  document.getElementById("paperOut").innerText = data.paper;
+  try{
+    const res = await fetch(API+"/position-paper",{method:"POST",body:fd});
+    const data = await res.json();
+    document.getElementById("paperOut").innerText = data.paper;
+  }catch(e){ document.getElementById("paperOut").innerText = "Could not generate paper."; }
 }
 async function loadMuns(){
   try{
     const res = await fetch(API+"/muns-by-city");
     const data = await res.json();
     ALL_CITIES = data.cities; renderMuns(); renderFeatured();
-  }catch(e){ document.getElementById("munList").innerHTML = "Could not load MUNs. Make sure server is running."; }
+  }catch(e){
+    // Fallback - show simple MUNs if backend fails
+    try{
+      const res2 = await fetch(API+"/muns");
+      const d2 = await res2.json();
+      let html = "<div class='mun-grid'>";
+      d2.muns.forEach(m=>{ html += `<div class="mun-card"><div class="mun-top"><b>${m.name}</b><span class="badge badge-green">${m.city}</span></div><div class="mun-body"><p>${m.date}</p><p class="fee">Fee: ${m.fee}</p></div></div>`; });
+      html += "</div>";
+      document.getElementById("munList").innerHTML = html;
+      document.getElementById("featuredMuns").innerHTML = html;
+    }catch(e2){ document.getElementById("munList").innerHTML = "Could not load MUNs."; }
+  }
 }
 function renderMuns(){
   const filter = document.getElementById("cityFilter").value;
   let html = "";
-  ALL_CITIES.filter(c=>filter==="All"||c.city===filter).forEach(city=>{
-    html += `<h3 style="font-size:20px;color:#C9A227;border-bottom:1px solid #1E3A5F;padding-bottom:8px;margin-top:22px;">${city.city}</h3>`;
-    city.schools.forEach(school=>{
-      html += `<div style="margin-top:14px;"><b style="font-size:16px;">${school.school}</b>`;
-      school.campuses.forEach(campus=>{
-        html += `<p style="color:#94A3B8;font-size:13px;margin:6px 0;">Campus: ${campus.campus}</p><div class="mun-grid">`;
-        campus.muns.forEach(m=>{ html += `<div class="mun-card" onclick="openMun('${city.city}','${school.school.replace(/'/g,"")}','${campus.campus.replace(/'/g,"")}','${m.name.replace(/'/g,"")}')"><div class="mun-top"><b>${m.name}</b><span class="badge ${m.status.includes('Open')?'badge-green':m.status.includes('Not')?'badge-red':'badge-grey'}">${m.status}</span></div><div class="mun-body"><p>${m.date}</p><p class="fee">Fee: ${m.fee}</p><p>${m.check_text}</p></div><div class="mun-footer"><span class="link-gold">View Details →</span><span style="font-size:12px;color:#94A3B8;">Source: ${m.source}</span></div></div>`; });
-        html += `</div>`;
-      });
-      html += `</div>`;
+  // Handle both formats: cities array or simple list
+  if(!ALL_CITIES || ALL_CITIES.length===0) return;
+  if(ALL_CITIES[0].city){
+    ALL_CITIES.filter(c=>filter==="All"||c.city===filter).forEach(city=>{
+      html += `<h3 style="font-size:20px;color:#C9A227;border-bottom:1px solid #1E3A5F;padding-bottom:8px;margin-top:22px;">${city.city}</h3>`;
+      if(city.schools){
+        city.schools.forEach(school=>{
+          html += `<div style="margin-top:14px;"><b style="font-size:16px;">${school.school}</b>`;
+          school.campuses.forEach(campus=>{
+            html += `<p style="color:#94A3B8;font-size:13px;margin:6px 0;">Campus: ${campus.campus}</p><div class="mun-grid">`;
+            campus.muns.forEach(m=>{ html += `<div class="mun-card" onclick="openMun('${city.city}','${school.school.replace(/'/g,"")}','${campus.campus.replace(/'/g,"")}','${m.name.replace(/'/g,"")}')"><div class="mun-top"><b>${m.name}</b><span class="badge">${m.status||'Open'}</span></div><div class="mun-body"><p>${m.date}</p><p class="fee">Fee: ${m.fee}</p><p>${m.check_text||''}</p></div><div class="mun-footer"><span class="link-gold">View Details →</span></div></div>`; });
+            html += `</div>`;
+          });
+          html += `</div>`;
+        });
+      }
     });
-  });
-  document.getElementById("munList").innerHTML = html;
+  }
+  document.getElementById("munList").innerHTML = html || "No MUNs for this city yet.";
 }
 function renderFeatured(){
-  let flat = [];
-  ALL_CITIES.forEach(city=>city.schools.forEach(s=>s.campuses.forEach(c=>c.muns.forEach(m=>flat.push({city:city.city,school:s.school,campus:c.campus,m})) )));
-  let top = flat.slice(0,4); let html = "";
-  top.forEach(item=>{ html += `<div class="mun-card" onclick="openMun('${item.city}','${item.school.replace(/'/g,"")}','${item.campus.replace(/'/g,"")}','${item.m.name.replace(/'/g,"")}')"><div class="mun-top"><b>${item.m.name}</b><span class="badge badge-green">${item.city}</span></div><div class="mun-body"><p>${item.m.date}</p><p class="fee">Fee: ${item.m.fee}</p><p>${item.school}</p></div><div class="mun-footer"><span class="link-gold">View Details →</span></div></div>`; });
-  document.getElementById("featuredMuns").innerHTML = html;
+  let html = "";
+  try{
+    let flat = [];
+    ALL_CITIES.forEach(city=>{ if(city.schools) city.schools.forEach(s=>s.campuses.forEach(c=>c.muns.forEach(m=>flat.push({city:city.city,school:s.school,campus:c.campus,m})))); });
+    let top = flat.slice(0,4);
+    top.forEach(item=>{ html += `<div class="mun-card" onclick="openMun('${item.city}','${item.school.replace(/'/g,"")}','${item.campus.replace(/'/g,"")}','${item.m.name.replace(/'/g,"")}')"><div class="mun-top"><b>${item.m.name}</b><span class="badge badge-green">${item.city}</span></div><div class="mun-body"><p>${item.m.date}</p><p class="fee">Fee: ${item.m.fee}</p><p>${item.school}</p></div><div class="mun-footer"><span class="link-gold">View Details →</span></div></div>`; });
+  }catch(e){}
+  if(html) document.getElementById("featuredMuns").innerHTML = html;
 }
 function openMun(city, school, campus, name){
   let found=null;
-  ALL_CITIES.forEach(c=>{ if(c.city===city) c.schools.forEach(s=>s.campuses.forEach(cp=>cp.muns.forEach(m=>{ if(m.name===name) found={city,school:s.school,campus:cp.campus,m}; }))) });
+  ALL_CITIES.forEach(c=>{ if(c.city===city && c.schools) c.schools.forEach(s=>s.campuses.forEach(cp=>cp.muns.forEach(m=>{ if(m.name===name) found={city,school:s.school,campus:cp.campus,m}; }))) });
   if(!found) return; const m = found.m;
   document.getElementById("modalTitle").innerText = m.name;
-  document.getElementById("modalBody").innerHTML = `<div class="detail-row"><span>City</span><span>${found.city}</span></div><div class="detail-row"><span>School</span><span>${found.school}</span></div><div class="detail-row"><span>Campus / Venue</span><span>${found.campus}</span></div><div class="detail-row"><span>Date</span><span>${m.date}</span></div><div class="detail-row"><span>Fee</span><span>${m.fee}</span></div><div class="detail-row"><span>Status</span><span>${m.status}</span></div><div class="detail-row"><span>Source</span><span>${m.source}</span></div><p style="margin-top:14px;color:#FFD54F;font-size:13px;">${m.check_text}</p><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px;"><a href="${m.website}" target="_blank" style="background:#1E3A5F;padding:12px;border-radius:10px;text-align:center;font-weight:700;">Website</a><a href="${m.instagram}" target="_blank" style="background:#1E3A5F;padding:12px;border-radius:10px;text-align:center;font-weight:700;color:#F48FB1;">Instagram</a><a href="${m.check_link}" target="_blank" style="background:#C9A227;color:#071A33;padding:12px;border-radius:10px;text-align:center;font-weight:800;">Check Exact Fee + Timing</a></div><p style="margin-top:12px;font-size:12px;color:#94A3B8;">If fee / timing is not published, always check official link before paying. GAVEL never guesses fees.</p>`;
+  document.getElementById("modalBody").innerHTML = `<div class="detail-row"><span>City</span><span>${found.city}</span></div><div class="detail-row"><span>School</span><span>${found.school}</span></div><div class="detail-row"><span>Campus / Venue</span><span>${found.campus}</span></div><div class="detail-row"><span>Date</span><span>${m.date}</span></div><div class="detail-row"><span>Fee</span><span>${m.fee}</span></div><div class="detail-row"><span>Status</span><span>${m.status||'Open'}</span></div><p style="margin-top:14px;color:#FFD54F;font-size:13px;">${m.check_text||'Check official page for exact fee + timing.'}</p><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px;"><a href="${m.website||'#'}" target="_blank" style="background:#1E3A5F;padding:12px;border-radius:10px;text-align:center;font-weight:700;">Website</a><a href="${m.instagram||'#'}" target="_blank" style="background:#1E3A5F;padding:12px;border-radius:10px;text-align:center;font-weight:700;color:#F48FB1;">Instagram</a><a href="${m.check_link||m.website||'#'}" target="_blank" style="background:#C9A227;color:#071A33;padding:12px;border-radius:10px;text-align:center;font-weight:800;">Check Exact Fee + Timing</a></div>`;
   document.getElementById("munModal").classList.add("open");
 }
 function closeModal(){ document.getElementById("munModal").classList.remove("open"); }
