@@ -4,11 +4,24 @@ import urllib.request
 from fastapi import FastAPI, Form
 from fastapi.responses import HTMLResponse, FileResponse
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.base import BaseHTTPMiddleware
 
 app = FastAPI(title="GAVEL")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
-# Google Sheet - GAVEL Leads
+# Vercel new routing fix - /api/index/speech -> /speech
+async def strip_api_prefix(request, call_next):
+    path = request.scope["path"]
+    for prefix in ["/api/index.py", "/api/index"]:
+        if path.startswith(prefix):
+            path = path[len(prefix):] or "/"
+            request.scope["path"] = path
+            request.scope["raw_path"] = path.encode()
+            break
+    return await call_next(request)
+
+app.add_middleware(BaseHTTPMiddleware, dispatch=strip_api_prefix)
+
 GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwUIaEWpY0FWQyiW1ykoyZE8NV6bXmOsXtuULqL7L8pAM1Xm864c1ECJPZ6L3_XFOY/exec"
 
 def find_file(name):
@@ -48,13 +61,17 @@ COUNTRIES = {
 
 @app.get("/", response_class=HTMLResponse)
 def home():
-    return "<h2>GAVEL is running. Go to /app</h2><a href='/app'>Open App</a>"
+    path = find_file("index.html")
+    if not path:
+        return "<h2>GAVEL is running. Go to /</h2>"
+    with open(path, encoding="utf-8") as f:
+        return f.read()
 
 @app.get("/app", response_class=HTMLResponse)
 def serve_app():
     path = find_file("index.html")
     if not path:
-        return "<h2>index.html not found - check repo root</h2>"
+        return "<h2>index.html not found</h2>"
     with open(path, encoding="utf-8") as f:
         return f.read()
 
@@ -86,7 +103,7 @@ def make_speech(country: str = Form(...), committee: str = Form("UNHRC"), topic:
 def get_poi(topic: str = "General"):
     return {"topic": "General", "questions": [
         {"q": "Your speech sounds good, but what is your concrete solution?", "a": "Our solution has three steps: immediate action, a funded mechanism, and a review body to report back in 6 months."},
-        {"q": "How will you fund your proposal?", "a": "Through existing 【entity-UN¦canonical_name=UN】 budgets, voluntary contributions, and public-private partnerships, with full transparency."},
+        {"q": "How will you fund your proposal?", "a": "Through existing UN budgets, voluntary contributions, and public-private partnerships, with full transparency."},
         {"q": "Why should we trust your country on this issue?", "a": "Judge us by our record and our commitments here today, not by stereotypes. We are ready to be held accountable."},
     ]}
 
@@ -105,5 +122,25 @@ def signup(name: str = Form(...), email: str = Form(...), city: str = Form("")):
     except Exception as e:
         print("Sheet error:", e)
     return {"ok": True}
+# Vercel calls /api/index, /api/index.py, /app, / - sab ko index.html do
+@app.get("/api/index")
+@app.get("/api/index.py")
+@app.get("/api/index/app")
+@app.get("/api/index/")
+def serve_api_index():
+    path = find_file("index.html")
+    if not path:
+        return HTMLResponse("<h2>GAVEL is running - index.html not found</h2>")
+    with open(path, encoding="utf-8") as f:
+        return HTMLResponse(f.read())
 
+@app.get("/{full_path:path}")
+def catch_all(full_path: str):
+    # Agar koi unknown path aaye to bhi GAVEL splash dikhao, Not Found nahi
+    if full_path in ["", "app", "api/index", "api/index.py"]:
+        path = find_file("index.html")
+        if path:
+            with open(path, encoding="utf-8") as f:
+                return HTMLResponse(f.read())
+    return {"detail": "Not Found - try /"}
 handler = app
