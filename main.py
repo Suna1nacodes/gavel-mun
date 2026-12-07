@@ -1,7 +1,12 @@
+from poi import get_random_poi
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from data import COUNTRIES
 from speech_builder import build_speech
+
+@app.get("/poi")
+def get_poi(topic: str):
+    return {"topic": topic, "question": get_random_poi(topic)}
 
 app = FastAPI(title="GAVEL")
 
