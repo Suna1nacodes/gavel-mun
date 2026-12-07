@@ -94,3 +94,4 @@ def position_paper(country: str = Form(...), committee: str = Form(...), topic: 
 @app.post("/signup")
 def signup(name: str = Form(...), email: str = Form(...), city: str = Form("")):
     return {"ok": True}
+    handler = app
