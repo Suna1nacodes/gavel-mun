@@ -1,67 +1,95 @@
 <!DOCTYPE html>
 <html>
-<head><title>GAVEL - MUN Speech Builder</title>
+<head>
+<title>GAVEL - MUN Speech Builder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body { font-family: Arial; padding: 20px; background: #FFF8E7; max-width: 800px; margin: auto; }
-select, button { padding: 12px; margin: 5px; font-size: 16px; border-radius: 8px; }
-button { background: black; color: white; cursor: pointer; }
-.card { background: white; padding: 20px; border-radius: 12px; margin-top: 20px; }
-.fact { background: #E8F5E9; padding: 10px; margin: 5px 0; border-radius: 8px; }
-</style></head>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,'Segoe UI',Arial,sans-serif;background:#050E1F;color:white;min-height:100vh}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;max-width:1150px;margin:auto}
+.logo-row{display:flex;align-items:center;gap:12px}
+.logo-row img{width:48px;height:48px;border-radius:12px}
+.logo-row b{font-size:26px;letter-spacing:1px}
+.logo-row span{color:#C9A227}
+.logo-row small{display:block;font-size:10px;color:#94A3B8;letter-spacing:3px}
+.badge{background:#C9A227;color:#050E1F;padding:7px 14px;border-radius:999px;font-weight:800;font-size:12px}
+.hero{text-align:center;padding:32px 18px 12px;max-width:820px;margin:auto}
+.hero h1{font-size:48px;line-height:1.1;font-weight:900}
+.hero h1 em{color:#C9A227;font-style:normal}
+.hero p{color:#94A3B8;font-size:17px;margin-top:14px;line-height:1.6}
+.container{max-width:1150px;margin:auto;padding:18px;display:grid;grid-template-columns:1fr 1.25fr;gap:18px}
+@media(max-width:850px){.container{grid-template-columns:1fr}.hero h1{font-size:34px}}
+.card{background:#0F2340;border:1px solid #1E3A5F;border-radius:20px;padding:22px}
+.card h2{font-size:19px;margin-bottom:14px;color:white}
+label{font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+select{width:100%;padding:14px;margin:7px 0 14px;border-radius:12px;background:#0A1628;color:white;font-size:16px;border:1px solid #1E3A5F}
+.btn-gold{width:100%;padding:15px;background:#C9A227;color:#050E1F;border:none;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer}
+.btn-white{padding:10px 18px;background:white;color:#0A1628;border:none;border-radius:999px;font-weight:700;cursor:pointer;margin:4px}
+.stat{display:inline-block;background:rgba(201,162,39,.15);border:1px solid #C9A227;color:#C9A227;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;margin:4px 4px 0 0}
+.speech-box{background:white;color:#0A1628;padding:20px;border-radius:14px;line-height:1.75;font-size:17px;margin-top:14px}
+.fact{background:#E8F5E9;color:#1B5E20;padding:10px 12px;margin:6px 0;border-radius:10px;font-size:14px}
+.timer-box{text-align:center;background:#0A1628;border:1px solid #1E3A5F;border-radius:16px;padding:18px;margin-top:10px}
+#timer{font-size:64px;font-weight:900;color:#C9A227}
+.poi-box{background:#FFF8E1;color:#3E2723;padding:16px;border-radius:12px;margin-top:12px;font-size:15px;line-height:1.6;border-left:4px solid #C9A227}
+.footer{text-align:center;color:#64748B;padding:26px;font-size:12px;border-top:1px solid #1E3A5F;margin-top:20px}
+</style>
+</head>
 <body>
-<h1>🔨 GAVEL</h1>
-<p>Speeches that sound like YOU, not like ChatGPT. <b>FREE Version</b></p>
-<label>Your Country:</label><br><label>Topic:</label><br>
+<div class="topbar">
+<div class="logo-row"><img src="logo.png" onerror="this.style.display='none'"><div><b>GAVEL<span>.</span></b><small>MUN SPEECH STUDIO</small></div></div>
+<div class="badge">FREE VERSION</div>
+</div>
+<div class="hero">
+<h1>Speeches that sound like <em>you</em>,<br>not like AI.</h1>
+<p>Real facts. Real country position. Real human voice.<br>Built for MUN delegates.</p>
+</div>
+<div class="container">
+<div>
+<div class="card">
+<h2>Build Your Speech</h2>
+<label>Your Country</label>
 <select id="country"><option>Pakistan</option><option>India</option><option>USA</option><option>China</option><option>UK</option><option>Saudi Arabia</option><option>Russia</option></select>
-<select id="topic"><option>Climate Change</option><option>Human Rights</option></select><br>
-<label>Tone:</label><br>
-<select id="tone"><option>Diplomatic</option><option>Aggressive</option><option>Emotional</option></select><br><br>
-<button onclick="makeSpeech()">🔨 Build My Speech</button>
-<br><br>
-<h2>⏱️ Speech Timer (60 sec)</h2>
-<h1 id="timer" style="font-size:50px;">60</h1>
-<button onclick="startTimer()">▶️ Start Timer</button>
-<button onclick="stopTimer()">⏹️ Stop</button>
-
-<h2>❓ POI Practice - Can You Survive?</h2>
-<button onclick="getPOI()">🎯 Give Me A Tough Question</button>
-<div id="poi" style="background:#FFE0E0; padding:15px; border-radius:10px; margin-top:10px; font-size:18px;"></div>
-
-<script>
-let timeLeft = 60;
-let timerId = null;
-function startTimer(){
-  clearInterval(timerId);
-  timeLeft = 60;
-  document.getElementById('timer').innerText = timeLeft;
-  timerId = setInterval(() => {
-    timeLeft--;
-    document.getElementById('timer').innerText = timeLeft;
-    if(timeLeft <= 10) document.getElementById('timer').style.color = "red";
-    if(timeLeft <= 0){ clearInterval(timerId); alert("⏰ TIME UP! Stop speaking!"); }
-  }, 1000);
-}
-function stopTimer(){ clearInterval(timerId); }
-async function getPOI(){
-  const topic = document.getElementById('topic').value;
-  const res = await fetch(`http://127.0.0.1:8000/poi?topic=${topic}`);
-  const data = await res.json();
-  document.getElementById('poi').innerHTML = `<b>Opponent asks:</b><br>"${data.question}"<br><br><i>⏱️ You have 30 seconds to answer! Try it out loud!</i>`;
-}
-</script>
-<div id="result"></div>
+<label>Topic</label>
+<select id="topic"><option>Climate Change</option><option>Human Rights</option></select>
+<label>Tone</label>
+<select id="tone"><option>Diplomatic</option><option>Aggressive</option><option>Emotional</option></select>
+<button class="btn-gold" onclick="makeSpeech()">Build My Speech</button>
+<p style="font-size:12px;color:#94A3B8;margin-top:10px;text-align:center;">No AI phrases. No filler. Just clear, human speech.</p>
+</div>
+<div class="card" style="margin-top:18px;">
+<h2>Speech Timer</h2>
+<div class="timer-box"><div id="timer">60</div><div style="color:#94A3B8;font-size:12px;letter-spacing:2px;">SECONDS LEFT</div><br>
+<button class="btn-white" onclick="startTimer()">Start</button>
+<button class="btn-white" onclick="stopTimer()">Stop</button>
+<button class="btn-white" onclick="resetTimer()">Reset</button></div>
+<h2 style="margin-top:20px;">POI Practice</h2>
+<p style="color:#94A3B8;font-size:14px;">Practice answering tough questions from opponents.</p>
+<button class="btn-gold" style="background:white;margin-top:12px;" onclick="getPOI()">Get a Tough Question</button>
+<div id="poi"></div>
+</div>
+</div>
+<div><div class="card" id="result">
+<h2>Your Speech Will Appear Here</h2>
+<p style="color:#94A3B8;line-height:1.7;">Select your country, topic and tone on the left, then click Build My Speech.<br><br>Try Pakistan / Climate Change / Aggressive first. It is the strongest one.</p>
+</div></div>
+</div>
+<div class="footer">GAVEL — MUN Speech Studio | 2026</div>
 <script>
 async function makeSpeech(){
-  const country = document.getElementById('country').value;
-  const topic = document.getElementById('topic').value;
-  const tone = document.getElementById('tone').value;
-  document.getElementById('result').innerHTML = "Building...";
-  const res = await fetch(`http://127.0.0.1:8000/speech?country=${country}&topic=${topic}&tone=${tone}`);
-  const data = await res.json();
-  let facts = "";
-  data.facts.forEach(f => facts += `<div class="fact">✅ ${f}</div>`);
-  document.getElementById('result').innerHTML = `<div class="card"><h2>${data.country} - ${data.topic} (${data.tone})</h2><p><b>⏱️ ${data.estimated_time_sec} sec | ${data.word_count} words</b></p><p style="font-size:18px; line-height:1.6;">${data.speech}</p><h3>📊 Real Facts:</h3>${facts}<h3>🤝 Allies:</h3><p>${data.allies.join(', ')}</p><h3>📚 Source:</h3><p>${data.source}</p></div>`;
+const country=document.getElementById('country').value;
+const topic=document.getElementById('topic').value;
+const tone=document.getElementById('tone').value;
+document.getElementById('result').innerHTML="<h2>Building your speech...</h2>";
+const res=await fetch(`http://127.0.0.1:8000/speech?country=${country}&topic=${topic}&tone=${tone}`);
+const data=await res.json();
+let facts=""; data.facts.forEach(f=>facts+=`<div class="fact">${f}</div>`);
+document.getElementById('result').innerHTML=`<h2>${data.country} — ${data.topic}</h2><span class="stat">${data.tone}</span><span class="stat">${data.estimated_time_sec} sec</span><span class="stat">${data.word_count} words</span><div class="speech-box">${data.speech}</div><h3 style="margin-top:16px;">Real Facts</h3>${facts}<p style="margin-top:12px;"><b>Allies:</b> ${data.allies.join(', ')}</p><p style="margin-top:6px;color:#94A3B8;font-size:13px;">Source: ${data.source}</p>`;
 }
+let timeLeft=60, timerId=null;
+function startTimer(){clearInterval(timerId);timeLeft=60;document.getElementById('timer').innerText=timeLeft;timerId=setInterval(()=>{timeLeft--;document.getElementById('timer').innerText=timeLeft;if(timeLeft<=0){clearInterval(timerId);alert("TIME UP!");}},1000);}
+function stopTimer(){clearInterval(timerId);}
+function resetTimer(){clearInterval(timerId);timeLeft=60;document.getElementById('timer').innerText=60;}
+async function getPOI(){const topic=document.getElementById('topic').value;const res=await fetch(`http://127.0.0.1:8000/poi?topic=${topic}`);const data=await res.json();document.getElementById('poi').innerHTML=`<div class="poi-box"><b>Opponent asks:</b><br>"${data.question}"<br><br><i>You have 30 seconds to answer.</i></div>`;}
 </script>
 </body>
 </html>
